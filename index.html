@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Trening dla klasy 7: jednostki miary, własności pierwiastkowania i biologia – układ pokarmowy. Ściągawki, ćwiczenia i sprawdziany.">
-  <title>Trening dla klasy 7 — matematyka i biologia</title>
+  <meta name="description" content="Trening dla klasy 7: jednostki miary, własności pierwiastkowania biologia – układ pokarmowy i lektura „Opowieść wigilijna”. Ściągawki, ćwiczenia i sprawdziany.">
+  <title>Trening dla klasy 7 — matematyka, biologia, lektura</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E📏%3C/text%3E%3C/svg%3E">
   <style>
 :root {
@@ -513,6 +513,57 @@ body.bexam .b-lock { pointer-events: none; opacity: 0.45; }
   .btab { font-size: 0.86rem; }
   .b-qtext { font-size: 1.1rem; }
 }
+
+/* ---------- lektura ---------- */
+body.tab-wig .sticky-bar, body.tab-wig #unit-badges { display: none !important; }
+body.tab-wig { padding-top: 0 !important; }
+body.wexam .tabs { pointer-events: none; opacity: 0.45; }
+.w-open-txt { width: 100%; border: 1.5px solid #cfc6b6; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 1rem; margin-bottom: 10px; resize: vertical; }
+#w-progress { display: none; font-weight: 700; color: var(--navy); }
+#w-btn-stop { display: none; }
+body.wexam #w-progress { display: inline; }
+body.wexam #w-btn-stop { display: inline-flex; }
+body.wexam #w-cheat, body.wexam #w-btn-reset, body.wexam #w-btn-next, body.wexam #w-score, body.wexam .w-note, body.wexam #w-lesson-stats { display: none !important; }
+body.wexam .w-lock { pointer-events: none; opacity: 0.45; }
+.w-count-btn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+@media (max-width: 860px) {
+  #w-quiz .mode-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  #w-quiz .mode-seg button { padding: 8px 6px; }
+}
+.b-count-btn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* oś czasu */
+.w-tl-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.w-rate { display: inline-flex; gap: 6px; align-items: center; font-size: 0.92rem; color: var(--muted); }
+.w-rate select { border: 1.5px solid #cfc6b6; border-radius: 10px; padding: 6px 8px; min-height: 40px; }
+.w-tl-jump { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+.w-tl-jump .b-chip { min-height: 36px; padding: 4px 12px; }
+.w-tl { list-style: none; padding: 0; margin: 8px 0 0; }
+.w-tl-head { font-weight: 800; color: var(--navy); margin: 14px 0 6px; padding: 4px 10px; border-radius: 8px; display: inline-block; background: #f3ead8; }
+.w-tl-head.speaking { background: var(--tip-bg); }
+.w-tl-events { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 3px solid #d9cdb4; }
+.w-tl-ev { position: relative; padding: 8px 10px 8px 14px; margin: 2px 0; border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.w-tl-ev::before { content: ""; position: absolute; left: -26px; top: 14px; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid var(--navy-2); }
+.w-tl-group[data-s="1"] .w-tl-ev::before { border-color: var(--len); }
+.w-tl-group[data-s="2"] .w-tl-ev::before { border-color: var(--mass); }
+.w-tl-group[data-s="3"] .w-tl-ev::before { border-color: var(--vol); }
+.w-tl-group[data-s="4"] .w-tl-ev::before { border-color: var(--time); }
+.w-tl-group[data-s="5"] .w-tl-ev::before { border-color: var(--cubic); }
+.w-tl-ev:hover { background: #f7f4ee; }
+.w-tl-ev.speaking { background: var(--tip-bg); }
+.w-tl-when { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+.w-tl-txt { font-size: 1.02rem; }
+.w-tl-ev.covered .w-tl-txt { color: transparent; background: repeating-linear-gradient(90deg, #e5dccb 0 10px, #ede5d6 10px 20px); border-radius: 6px; user-select: none; }
+.w-tl-ev.covered .w-tl-txt::after { content: "❓ co się wydarzyło? (kliknij)"; color: var(--muted); font-size: 0.9rem; }
+.w-tl-ev.covered .w-tl-txt { display: block; max-height: 1.6em; overflow: hidden; }
+#w-tl-learn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.w-audio-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.w-audio-bar .btn { min-height: 40px; padding: 6px 12px; }
+#w-summary-list li.speaking { background: var(--tip-bg); border-radius: 6px; }
+#w-mic { margin: 0 8px 10px 0; }
+#w-mic.rec { background: var(--bad-bg); border-color: var(--bad); }
+body.wexam #w-tl { display: none !important; }
+#w-tl-hint[hidden], #w-audio-note[hidden], #w-tl-next[hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -542,6 +593,7 @@ body.bexam .b-lock { pointer-events: none; opacity: 0.45; }
     <button type="button" role="tab" id="tabbtn-units" aria-selected="true">📏 Jednostki miary</button>
     <button type="button" role="tab" id="tabbtn-roots" aria-selected="false">√ Własności pierwiastkowania</button>
     <button type="button" role="tab" id="tabbtn-bio" aria-selected="false">🧬 Biologia: układ pokarmowy</button>
+    <button type="button" role="tab" id="tabbtn-wig" aria-selected="false">📖 Lektura: Opowieść wigilijna</button>
   </nav>
 
   <div id="tab-units">
@@ -1109,6 +1161,171 @@ body.bexam .b-lock { pointer-events: none; opacity: 0.45; }
       <div id="b-feedback" class="fb" role="status"></div>
     </div>
     <p class="lead b-note" style="margin:12px 0 0;font-size:0.92rem;">Zadania są wzorowane na podręczniku „Puls życia 7” (Nowa Era), rozdział III. Pod każdym wyjaśnieniem jest numer strony, na której można to doczytać. Błędne odpowiedzi trafiają do „Powtórki błędów” i znikają z niej po poprawnej odpowiedzi.</p>
+  </section>
+</div>
+
+<div id="tab-wig" hidden>
+  <section class="card" id="w-cheat">
+    <h2>Ściągawka — „Opowieść wigilijna”</h2>
+    <p class="lead">Charles Dickens, 1843. Kliknij temat, żeby go rozwinąć.</p>
+
+    <details class="bsec" open>
+      <summary>O utworze</summary>
+      <table class="btab"><tbody>
+        <tr><td><b>Autor</b></td><td>Charles Dickens (1812–1870), angielski pisarz</td></tr>
+        <tr><td><b>Wydanie</b></td><td>1843, Londyn; podtytuł mówi o „kolędzie prozą”</td></tr>
+        <tr><td><b>Czas akcji</b></td><td>XIX wiek; Wigilia i Boże Narodzenie, a duchy przychodzą w jedną noc</td></tr>
+        <tr><td><b>Miejsce akcji</b></td><td>Londyn: kantor „Scrooge i Marley”, dom Scrooge'a, dom Cratchitów, dom Freda</td></tr>
+        <tr><td><b>Kompozycja</b></td><td>5 części, czyli strof (jak w kolędzie)</td></tr>
+        <tr><td><b>Narrator</b></td><td>trzecioosobowy, wszechwiedzący, komentuje i zwraca się do czytelnika</td></tr>
+        <tr><td><b>Świat przedstawiony</b></td><td>realistyczny (Londyn, bieda, praca) i fantastyczny (duchy, podróże w czasie)</td></tr>
+      </tbody></table>
+    </details>
+
+    <details class="bsec">
+      <summary>Bohaterowie</summary>
+      <table class="btab" id="w-char-table"></table>
+    </details>
+
+    <details class="bsec">
+      <summary>Duchy</summary>
+      <table class="btab" id="w-spirit-table"></table>
+      <p class="small">W różnych tłumaczeniach duchy nazywają się trochę inaczej, np. Duch Minionych / Dawnych / Przeszłych Świąt. Zawsze jednak pierwszy pokazuje przeszłość, drugi teraźniejszość, a trzeci przyszłość.</p>
+    </details>
+
+    <details class="bsec">
+      <summary>Streszczenie strof</summary>
+      <button type="button" class="btn btn-ghost w-speak" id="w-say-summary">🔊 Odsłuchaj streszczenie</button>
+      <ul class="blist" id="w-summary-list">
+        <li><b>Strofa I – Duch Marleya.</b> Wigilia. Scrooge w zimnym kantorze nie pozwala Bobowi dołożyć węgla. Odrzuca zaproszenie Freda, mówi, że święta to bzdura, i odprawia panów zbierających na biednych („a przytułki?”). Bob dostaje wolne, ale ma przyjść nazajutrz wcześniej. W kołatce Scrooge widzi twarz Marleya. Nocą przychodzi duch Marleya w łańcuchu z kasetek i kłódek, który sam wykuł za życia. Zapowiada trzy duchy.</li>
+        <li><b>Strofa II – Pierwszy duch (przeszłość).</b> Samotny chłopiec w szkole czyta o Ali Babie i Robinsonie. Siostra Fan zabiera go do domu. Bal wigilijny u dobrego pana Fezziwiga. Narzeczona Bella odchodzi, bo Scrooge pokochał pieniądze („złoty bożek”). Bella szczęśliwa z mężem i dziećmi. Scrooge gasi ducha czapką.</li>
+        <li><b>Strofa III – Drugi duch (teraźniejszość).</b> Olbrzym w zielonej szacie. Ubogi, ale szczęśliwy dom Cratchitów: gęś, pudding, chory Mały Tim („Niech nam Bóg błogosławi, każdemu z nas!”) i toast za Scrooge'a. Duch mówi, że jeśli nic się nie zmieni, Tim umrze. Przyjęcie u Freda i zabawa „Tak i nie”. Spod szaty ducha wychodzą dzieci: Niewiedza i Nędza.</li>
+        <li><b>Strofa IV – Ostatni duch (przyszłość).</b> Milczący duch w czarnym płaszczu. Kupcy obojętnie mówią o czyjejś śmierci. Złodzieje sprzedają rzeczy zmarłego u starego Joego. Dłużnicy czują ulgę. Cratchitowie opłakują Tima. Na zaniedbanym nagrobku jest napisane: Ebenezer Scrooge. Scrooge błaga o szansę i obiecuje się zmienić.</li>
+        <li><b>Strofa V – Zakończenie.</b> Boże Narodzenie rano. Scrooge, szczęśliwy, wysyła Cratchitom wielkiego indyka (anonimowo), daje dużą sumę na ubogich i idzie na obiad do Freda. Nazajutrz podnosi Bobowi pensję. Tim żyje, a Scrooge staje się dla niego drugim ojcem.</li>
+      </ul>
+    </details>
+
+    <details class="bsec">
+      <summary>Przemiana Scrooge'a</summary>
+      <table class="btab">
+        <thead><tr><th>Przed</th><th>Po</th></tr></thead>
+        <tbody>
+          <tr><td>skąpy: oszczędza na węglu dla Boba</td><td>hojny: indyk dla Cratchitów, podwyżka dla Boba</td></tr>
+          <tr><td>nieczuły na biedę: „a przytułki, a więzienia?”</td><td>daje dużą sumę na ubogich</td></tr>
+          <tr><td>samotny, odpycha Freda</td><td>przychodzi na obiad do Freda</td></tr>
+          <tr><td>ponury, święta to dla niego „bzdura”</td><td>radosny, „umie obchodzić święta jak nikt”</td></tr>
+          <tr><td>obojętny na los Tima</td><td>drugi ojciec dla Tima</td></tr>
+        </tbody>
+      </table>
+      <p><b>Co go zmieniło:</b> ostrzeżenie Marleya, wspomnienia z dzieciństwa i młodości, widok ubogiej, ale szczęśliwej rodziny Cratchitów i choroby Tima, a na końcu wizja samotnej śmierci i własnego grobu.</p>
+    </details>
+
+    <details class="bsec">
+      <summary>Przesłanie i motywy</summary>
+      <ul class="blist">
+        <li>Nigdy nie jest za późno, żeby się zmienić.</li>
+        <li>Ludzie, rodzina i przyjaźń są ważniejsi niż pieniądze. Chciwość prowadzi do samotności.</li>
+        <li>Trzeba dostrzegać biednych i pomagać im (Cratchitowie, Niewiedza i Nędza).</li>
+        <li>Święta to czas dobroci, przebaczenia i wspólnoty.</li>
+        <li>Nasze wybory mają skutki, czego symbolem jest łańcuch Marleya.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card" id="w-tl">
+    <h2>Oś czasu wydarzeń</h2>
+    <p class="lead">Wszystko dzieje się w ciągu dwóch dni, a duchy przychodzą w jedną noc. Kliknij wydarzenie, żeby je usłyszeć, albo odsłuchaj całą oś. W <b>trybie nauki</b> wydarzenia są zakryte: powiedz, co było dalej, i sprawdź.</p>
+    <div class="w-tl-ctrl">
+      <button type="button" class="btn btn-primary w-speak" id="w-tl-play">🔊 Odsłuchaj całą oś</button>
+      <button type="button" class="btn btn-ghost w-speak" id="w-tl-stop" disabled>⏹ Stop</button>
+      <button type="button" class="btn btn-ghost" id="w-tl-learn" aria-pressed="false">🙈 Tryb nauki</button>
+      <button type="button" class="btn btn-ok" id="w-tl-next" hidden>Pokaż następne</button>
+      <label class="w-rate w-speak">Tempo
+        <select id="w-rate"><option value="0.8">wolno</option><option value="0.95">normalnie</option><option value="1.1">szybko</option></select>
+      </label>
+    </div>
+    <div class="w-tl-jump w-speak">Odsłuchaj od:
+      <button type="button" class="b-chip w-tl-from" data-s="1">I</button><button type="button" class="b-chip w-tl-from" data-s="2">II</button><button type="button" class="b-chip w-tl-from" data-s="3">III</button><button type="button" class="b-chip w-tl-from" data-s="4">IV</button><button type="button" class="b-chip w-tl-from" data-s="5">V</button>
+    </div>
+    <p class="r-warn on" id="w-tl-hint" hidden></p>
+    <p class="r-warn on" id="w-audio-note" hidden></p>
+    <ol class="w-tl" id="w-tl-list"></ol>
+  </section>
+
+  <section class="card" id="w-quiz">
+    <div class="quiz-head">
+      <h2>Zadania z lektury</h2>
+      <div class="scoreline" id="w-score">Wynik: 0/0</div>
+      <div id="w-progress"></div>
+    </div>
+    <div class="seg mode-seg w-lock" role="group" aria-label="Tryb">
+      <button type="button" id="w-mode-practice" aria-pressed="true">Ćwiczenia</button>
+      <button type="button" id="w-mode-review" aria-pressed="false">Powtórka błędów <span id="w-wrong-count"></span></button>
+      <button type="button" id="w-mode-cards" aria-pressed="false">Fiszki</button>
+      <button type="button" id="w-mode-exam" aria-pressed="false">Sprawdzian</button>
+    </div>
+    <div class="filters w-lock">
+      <label class="chip"><input type="checkbox" id="w-l1" checked> Strofa I</label>
+      <label class="chip"><input type="checkbox" id="w-l2" checked> II</label>
+      <label class="chip"><input type="checkbox" id="w-l3" checked> III</label>
+      <label class="chip"><input type="checkbox" id="w-l4" checked> IV</label>
+      <label class="chip"><input type="checkbox" id="w-l5" checked> V</label>
+      <label class="chip"><input type="checkbox" id="w-l6" checked> Całość: autor, bohaterowie, przesłanie</label>
+    </div>
+    <div class="w-audio-bar">
+      <button type="button" class="btn btn-ghost w-speak" id="w-say-q">🔊 Przeczytaj pytanie</button>
+      <button type="button" class="btn btn-ghost w-speak" id="w-say-fb">🔊 Przeczytaj wyjaśnienie</button>
+      <button type="button" class="btn btn-quiet w-speak" id="w-say-stop">⏹</button>
+      <label class="chip w-speak"><input type="checkbox" id="w-auto"> Czytaj automatycznie</label>
+    </div>
+    <div id="w-lesson-stats" class="b-lstats"></div>
+    <div id="w-warn" class="r-warn"></div>
+
+    <div id="w-exam-setup" class="r-panel">
+      <div class="box">
+        <h3>Sprawdzian z lektury</h3>
+        <p>Pytania biorą się z części zaznaczonych wyżej. W trakcie nie ma ściągawki ani wyjaśnień. Zadania z przyporządkowaniem i kolejnością są warte 2 punkty. Za jeden błąd dostajesz 1 punkt. Pytań otwartych w sprawdzianie nie ma, bo ćwiczy się je z kluczem w trybie ćwiczeń.</p>
+        <div class="row">
+          <span>Liczba pytań:</span>
+          <button type="button" class="btn btn-ghost w-count-btn" data-n="10" aria-pressed="false">10</button>
+          <button type="button" class="btn btn-ghost w-count-btn" data-n="15" aria-pressed="true">15</button>
+          <button type="button" class="btn btn-ghost w-count-btn" data-n="25" aria-pressed="false">25</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="w-btn-exam-start">Zaczynam sprawdzian</button>
+        <ol id="w-exam-history" class="exam-history" reversed></ol>
+      </div>
+    </div>
+
+    <div id="w-exam-summary" class="r-panel"><div class="box" id="w-summary-box"></div></div>
+
+    <div id="w-cards" class="r-panel">
+      <div class="fcard" id="w-fcard">
+        <div class="qcat" id="w-fc-meta"></div>
+        <div class="fc-front" id="w-fc-front"></div>
+        <div class="fc-back" id="w-fc-back" hidden></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="w-fc-show">Pokaż odpowiedź</button>
+        <button type="button" class="btn btn-ok" id="w-fc-know" hidden>Umiem ✓</button>
+        <button type="button" class="btn btn-ghost" id="w-fc-again" hidden>Jeszcze nie</button>
+        <button type="button" class="btn btn-quiet w-speak" id="w-fc-say">🔊 Przeczytaj</button>
+      </div>
+      <p class="lead" id="w-fc-progress" style="margin-top:8px;"></p>
+    </div>
+
+    <div id="w-card" class="qcard">
+      <div class="qcat" id="w-q-cat"></div>
+      <p id="w-q-text" class="b-qtext"></p>
+      <div id="w-answer-area"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="w-btn-check">Sprawdź</button>
+        <button type="button" class="btn btn-ok" id="w-btn-next" hidden>Następne</button>
+        <button type="button" class="btn btn-quiet" id="w-btn-reset">Wyczyść wyniki</button>
+        <button type="button" class="btn btn-quiet" id="w-btn-stop">Przerwij sprawdzian</button>
+      </div>
+      <div id="w-feedback" class="fb" role="status"></div>
+    </div>
+    <p class="lead w-note" style="margin:12px 0 0;font-size:0.92rem;">W ćwiczeniach są też pytania otwarte, takie jak na sprawdzianie: napisz albo powiedz odpowiedź, potem odkryj klucz i zaznacz, co udało Ci się zawrzeć. Błędne odpowiedzi trafiają do „Powtórki błędów”. Nazwy duchów różnią się trochę w zależności od tłumaczenia, ale kolejność duchów jest zawsze ta sama.</p>
   </section>
 </div>
 
@@ -2985,7 +3202,7 @@ body.bexam .b-lock { pointer-events: none; opacity: 0.45; }
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter") return;
-    if (document.body.classList.contains("tab-roots") || document.body.classList.contains("tab-bio")) return;
+    if (document.body.classList.contains("tab-roots") || document.body.classList.contains("tab-bio") || document.body.classList.contains("tab-wig")) return;
     const t = e.target;
     if (t && (t.id === "conv-value" || t.id === "conv-from" || t.id === "conv-to")) return;
     if (!current) return;
@@ -3749,17 +3966,18 @@ body.bexam .b-lock { pointer-events: none; opacity: 0.45; }
 
   /* ---------- zakładki ---------- */
   const TAB_KEY = "lucja-tab-v1";
-  const TAB_HASH = { units: "#jednostki", roots: "#pierwiastki", bio: "#biologia" };
+  const TAB_HASH = { units: "#jednostki", roots: "#pierwiastki", bio: "#biologia", wig: "#lektura" };
   function setTab(t, push) {
     const b = document.body.classList;
-    if (b.contains("exam") || b.contains("rexam") || b.contains("bexam")) return;
+    if (b.contains("exam") || b.contains("rexam") || b.contains("bexam") || b.contains("wexam")) return;
     if (!TAB_HASH[t]) t = "units";
-    ["units", "roots", "bio"].forEach((x) => {
+    ["units", "roots", "bio", "wig"].forEach((x) => {
       $("tab-" + x).hidden = x !== t;
       $("tabbtn-" + x).setAttribute("aria-selected", x === t ? "true" : "false");
     });
     b.toggle("tab-roots", t === "roots");
     b.toggle("tab-bio", t === "bio");
+    b.toggle("tab-wig", t === "wig");
     try { localStorage.setItem(TAB_KEY, t); } catch (e) {}
     if (push) history.replaceState(null, "", TAB_HASH[t]);
     if (t === "roots" && mode === "practice" && !current) newQuestion();
@@ -4056,6 +4274,7 @@ body.bexam .b-lock { pointer-events: none; opacity: 0.45; }
   $("tabbtn-units").addEventListener("click", () => setTab("units", true));
   $("tabbtn-roots").addEventListener("click", () => setTab("roots", true));
   $("tabbtn-bio").addEventListener("click", () => setTab("bio", true));
+  $("tabbtn-wig").addEventListener("click", () => setTab("wig", true));
   $("r-btn-check").addEventListener("click", submit);
   $("r-btn-next").addEventListener("click", newQuestion);
   $("r-btn-tip").addEventListener("click", showTip);
@@ -4094,12 +4313,14 @@ body.bexam .b-lock { pointer-events: none; opacity: 0.45; }
   window.addEventListener("hashchange", () => {
     if (/pierwiast/i.test(location.hash)) setTab("roots", false);
     else if (/biolog/i.test(location.hash)) setTab("bio", false);
+    else if (/lektur|wigil/i.test(location.hash)) setTab("wig", false);
     else if (/jednost/i.test(location.hash)) setTab("units", false);
   });
   renderScore();
   let start = "units";
   if (/pierwiast/i.test(location.hash)) start = "roots";
   else if (/biolog/i.test(location.hash)) start = "bio";
+  else if (/lektur|wigil/i.test(location.hash)) start = "wig";
   else if (/jednost/i.test(location.hash)) start = "units";
   else { try { start = localStorage.getItem(TAB_KEY) || "units"; } catch (e) {} }
   newQuestion();
@@ -4620,6 +4841,1024 @@ body.bexam .b-lock { pointer-events: none; opacity: 0.45; }
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BioEngine = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script id="wig-data">
+/* Lektura: Charles Dickens, „Opowieść wigilijna” (1843).
+   l: 1–5 = strofy I–V, 6 = całość (autor, gatunek, bohaterowie, problematyka). */
+(function (root) {
+  "use strict";
+  const LESSONS = {
+    1: "Strofa I – Duch Marleya",
+    2: "Strofa II – Pierwszy duch",
+    3: "Strofa III – Drugi duch",
+    4: "Strofa IV – Ostatni duch",
+    5: "Strofa V – Zakończenie",
+    6: "Całość: autor, gatunek, bohaterowie, przesłanie",
+  };
+
+  const Q = [
+    /* ---------- CAŁOŚĆ ---------- */
+    { id: "6-01", l: 6, t: "single", q: "Autorem „Opowieści wigilijnej” jest:", o: ["Charles Dickens", "Hans Christian Andersen", "Lewis Carroll", "Mark Twain"], ex: "Charles Dickens to angielski pisarz z XIX wieku." },
+    { id: "6-02", l: 6, t: "single", q: "Charles Dickens był pisarzem:", o: ["angielskim", "polskim", "amerykańskim", "niemieckim"], ex: "Dickens był Anglikiem i żył w Londynie." },
+    { id: "6-03", l: 6, t: "single", q: "„Opowieść wigilijna” ukazała się w:", o: ["1843 roku", "1543 roku", "1943 roku", "1743 roku"], ex: "Utwór wydano w grudniu 1843 roku, w XIX wieku." },
+    { id: "6-04", l: 6, t: "single", q: "Akcja utworu rozgrywa się w:", o: ["Londynie", "Paryżu", "Krakowie", "Nowym Jorku"], ex: "Akcja dzieje się w XIX-wiecznym Londynie." },
+    { id: "6-05", l: 6, t: "single", q: "Czas akcji to:", o: ["Wigilia i dzień Bożego Narodzenia", "Wielkanoc", "Sylwester i Nowy Rok", "cały rok"], ex: "Wszystkie duchy odwiedzają Scrooge'a w jedną noc, z Wigilii na Boże Narodzenie." },
+    { id: "6-06", l: 6, t: "single", q: "Utwór dzieli się na:", o: ["pięć części (strof)", "trzy rozdziały", "dwanaście ksiąg", "siedem aktów"], ex: "Ma pięć części. Dickens nazwał je strofami, bo całość podtytułował „kolędą prozą”." },
+    { id: "6-07", l: 6, t: "single", q: "Dlaczego części utworu nazywają się strofami?", o: ["Dickens nazwał utwór „kolędą prozą”, a kolęda składa się ze strof.", "Bo utwór jest napisany wierszem.", "Bo każdą część śpiewa inny bohater.", "Bo tak nazywa się rozdział po angielsku w każdej książce."], ex: "Podtytuł mówi o kolędzie prozą, dlatego części to strofy, jak w kolędzie." },
+    { id: "6-08", l: 6, t: "single", q: "Narrator w „Opowieści wigilijnej”:", o: ["jest trzecioosobowy i czasem zwraca się bezpośrednio do czytelnika", "jest jednym z duchów", "jest Bobem Cratchitem", "opowiada w pierwszej osobie jako Scrooge"], ex: "Narrator nie jest bohaterem. Wie wszystko o postaciach, komentuje i zwraca się do czytelnika." },
+    { id: "6-09", l: 6, t: "multi", q: "Zaznacz elementy fantastyczne w utworze.", o: [["duch Marleya w łańcuchach", true], ["trzy duchy świąt", true], ["podróże Scrooge'a w czasie", true], ["praca Boba Cratchita w kantorze", false], ["kolacja u Freda", false]], ex: "Elementy fantastyczne to duchy i podróże w przeszłość i przyszłość. Świat przedstawiony (Londyn, kantor, święta) jest realistyczny." },
+    { id: "6-10", l: 6, t: "single", q: "Główny bohater, Ebenezer Scrooge, na początku utworu to:", o: ["bogaty skąpiec, zimny i nieczuły dla ludzi", "biedny, ale wesoły urzędnik", "dobry dziadek, który kocha święta", "chory chłopiec o kulach"], ex: "Narrator porównuje Scrooge'a do chłodu i mrozu. Nikt go nie zaczepia na ulicy." },
+    { id: "6-11", l: 6, t: "single", q: "Jaki zawód wykonywał Scrooge?", o: ["kupiec i lichwiarz, właściciel kantoru", "nauczyciel", "lekarz", "kominiarz"], ex: "Scrooge prowadził kantor „Scrooge i Marley”. Pożyczał pieniądze i liczył zyski." },
+    { id: "6-12", l: 6, t: "single", q: "Najważniejsza zmiana w utworze to:", o: ["przemiana Scrooge'a ze skąpca w życzliwego i hojnego człowieka", "przeprowadzka Cratchitów do pałacu", "śmierć Freda", "zamknięcie kantoru przez policję"], ex: "Utwór opowiada o przemianie wewnętrznej głównego bohatera." },
+    { id: "6-13", l: 6, t: "multi", q: "Zaznacz cechy Scrooge'a z początku utworu.", o: [["skąpy", true], ["samotny", true], ["chciwy", true], ["nieczuły na biedę innych", true], ["hojny", false], ["radosny", false]], ex: "Hojność i radość to cechy Scrooge'a po przemianie, w strofie V." },
+    { id: "6-14", l: 6, t: "multi", q: "Zaznacz cechy Scrooge'a po przemianie.", o: [["hojny", true], ["życzliwy", true], ["radosny", true], ["skąpy", false], ["ponury", false]], ex: "Po przemianie Scrooge pomaga Cratchitom, wspiera biednych i odwiedza Freda." },
+    { id: "6-15", l: 6, t: "multi", q: "Czego uczy „Opowieść wigilijna”?", o: [["że nigdy nie jest za późno na zmianę", true], ["że trzeba dzielić się z potrzebującymi", true], ["że ważniejsi są ludzie niż pieniądze", true], ["że najważniejsze w życiu są zyski", false], ["że święta to strata czasu", false]], ex: "Przesłanie: dobroć, hojność i bliskość ludzi są ważniejsze niż bogactwo, a człowiek może się zmienić." },
+    { id: "6-16", l: 6, t: "tf", q: "Wszystkie trzy duchy odwiedzają Scrooge'a w ciągu jednej nocy.", a: true, ex: "Marley zapowiadał wizyty w kolejne noce, ale rano okazuje się, że to wciąż Boże Narodzenie." },
+    { id: "6-17", l: 6, t: "tf", q: "Scrooge miał żonę i dzieci.", a: false, ex: "Fałsz. Scrooge mieszkał sam. W młodości zerwał zaręczyny z Bellą." },
+    { id: "6-18", l: 6, t: "single", q: "Kim był Fred dla Scrooge'a?", o: ["siostrzeńcem", "synem", "wspólnikiem", "służącym"], ex: "Fred jest synem Fan, siostry Scrooge'a, czyli jego siostrzeńcem." },
+    { id: "6-19", l: 6, t: "single", q: "Kim był Jacob Marley?", o: ["zmarłym wspólnikiem Scrooge'a", "bratem Boba Cratchita", "nauczycielem Scrooge'a", "siostrzeńcem Scrooge'a"], ex: "Marley był wspólnikiem Scrooge'a w kantorze. Zmarł siedem lat przed akcją utworu." },
+    { id: "6-20", l: 6, t: "single", q: "Kim był Bob Cratchit?", o: ["urzędnikiem (pisarzem) w kantorze Scrooge'a", "siostrzeńcem Scrooge'a", "dawnym szefem Scrooge'a", "duchem"], ex: "Bob był ubogim, ale dobrym i pogodnym pracownikiem Scrooge'a." },
+    { id: "6-21", l: 6, t: "order", q: "Ułóż duchy w kolejności, w jakiej odwiedziły Scrooge'a.", items: ["duch Jacoba Marleya", "Duch Minionych Świąt (przeszłości)", "Duch Obecnych Świąt (teraźniejszości)", "Duch Przyszłych Świąt"], ex: "Najpierw Marley zapowiada odwiedziny, potem przychodzą duchy przeszłości, teraźniejszości i przyszłości." },
+    { id: "6-22", l: 6, t: "single", q: "Do jakiej pory roku i nastroju pasuje Scrooge, według porównań narratora?", o: ["do zimna i mrozu – był chłodny w środku", "do wiosny i słońca", "do letniej burzy", "do jesiennej słoty i deszczu"], ex: "Narrator mówi, że chłód tkwiący w Scroogu mroził mu rysy, a on sam był zimniejszy niż pogoda." },
+    { id: "6-23", l: 6, t: "tf", q: "W utworze Dickens zwraca uwagę na biedę wielu ludzi w XIX-wiecznej Anglii.", a: true, ex: "Tak. Pokazują to rodzina Cratchitów, dzieci Niewiedza i Nędza oraz rozmowa o przytułkach i więzieniach." },
+
+    /* ---------- STROFA I ---------- */
+    { id: "1-01", l: 1, t: "single", q: "Pierwsze zdanie utworu mówi, że:", o: ["Marley nie żył", "Scrooge był bardzo bogaty", "spadł śnieg", "nadeszła Wigilia"], ex: "Utwór zaczyna się od stwierdzenia, że Marley nie żył i nie ma co do tego żadnych wątpliwości." },
+    { id: "1-02", l: 1, t: "single", q: "Ile lat przed Wigilią, od której zaczyna się akcja, zmarł Marley?", o: ["siedem", "dwa", "dwadzieścia", "rok"], ex: "Marley zmarł siedem lat wcześniej, i to także w Wigilię." },
+    { id: "1-03", l: 1, t: "tf", q: "Po śmierci Marleya Scrooge zamalował jego nazwisko na szyldzie kantoru.", a: false, ex: "Fałsz. Na szyldzie wciąż było napisane „Scrooge i Marley”. Scrooge nie chciał wydawać pieniędzy na zmianę." },
+    { id: "1-04", l: 1, t: "single", q: "Jak w kantorze ogrzewał się Bob Cratchit?", o: ["Miał maleńki ogień, a Scrooge nie pozwalał mu dokładać węgla.", "Miał duży kominek.", "Pracował w ciepłym pokoju Scrooge'a.", "Pił gorącą herbatę przez cały dzień."], ex: "Scrooge trzymał skrzynkę z węglem u siebie. Bob grzał się przy świecy, otulony szalikiem." },
+    { id: "1-05", l: 1, t: "single", q: "Kto w Wigilię przychodzi do kantoru zaprosić Scrooge'a na świąteczny obiad?", o: ["Fred, jego siostrzeniec", "Bob Cratchit", "Jacob Marley", "pan Fezziwig"], ex: "Fred jest wesoły i życzliwy, ale Scrooge odrzuca zaproszenie i drwi ze świąt." },
+    { id: "1-06", l: 1, t: "single", q: "Jak Scrooge reaguje na życzenia świąteczne?", o: ["Mówi, że święta to bzdura (humbug).", "Ściska wszystkich ze wzruszenia.", "Daje każdemu prezent.", "Zaprasza gości do siebie."], ex: "Scrooge uważa, że święta to bzdura, a ludzie tracą wtedy tylko pieniądze." },
+    { id: "1-07", l: 1, t: "single", q: "Po co do kantoru przychodzą dwaj panowie?", o: ["Zbierają datki dla biednych na święta.", "Chcą kupić kantor.", "Przynoszą Scrooge'owi prezent.", "Zapraszają go na bal."], ex: "Scrooge odmawia i pyta, czy nie ma już więzień i przytułków dla ubogich." },
+    { id: "1-08", l: 1, t: "single", q: "Co Scrooge odpowiada zbierającym datki dla ubogich?", o: ["Pyta, czy nie ma więzień i przytułków (domów pracy), na które płaci podatki.", "Daje im dużą sumę pieniędzy.", "Obiecuje przyjść z pomocą jutro.", "Zaprasza ich na herbatę."], ex: "Jego zdaniem biedni powinni iść do przytułku. Jeśli wolą umrzeć, to „zmniejszą nadmiar ludności”. Te słowa wrócą do niego w strofie III." },
+    { id: "1-09", l: 1, t: "single", q: "Na jakich warunkach Scrooge daje Bobowi wolny dzień w Boże Narodzenie?", o: ["Bob ma przyjść następnego dnia do pracy wcześniej.", "Bob musi oddać połowę pensji.", "Bob musi pracować w Nowy Rok.", "Bez żadnych warunków, bo Scrooge lubi święta."], ex: "Scrooge narzeka, że płaci za dzień bez pracy, i każe Bobowi przyjść nazajutrz wcześniej." },
+    { id: "1-10", l: 1, t: "single", q: "Gdzie Scrooge po raz pierwszy zobaczył twarz Marleya?", o: ["w kołatce na drzwiach swojego domu", "w lustrze w kantorze", "w oknie tawerny", "na obrazie w sypialni"], ex: "Gdy wkładał klucz do zamka, kołatka zmieniła się w twarz Marleya." },
+    { id: "1-11", l: 1, t: "single", q: "Z czego był zrobiony łańcuch, który dźwigał duch Marleya?", o: ["z kasetek, kluczy, kłódek, ksiąg rachunkowych i ciężkich sakiewek", "ze złotych pierścionków", "z gałązek jemioły", "z kości"], ex: "To przedmioty związane z pieniędzmi i interesami, czyli z tym, czemu Marley poświęcił życie." },
+    { id: "1-12", l: 1, t: "single", q: "Co oznacza łańcuch Marleya?", o: ["To kara za życie poświęcone pieniądzom; Marley sam wykuł go za życia, ogniwo po ogniwie.", "Marley był więźniem.", "To ozdoba świąteczna.", "Marley pracował w kuźni."], ex: "Duch mówi, że łańcuch wykuł sam, za życia. Łańcuch Scrooge'a jest jeszcze dłuższy." },
+    { id: "1-13", l: 1, t: "single", q: "Po co Marley przychodzi do Scrooge'a?", o: ["Żeby go ostrzec i dać mu szansę uniknięcia losu takiego jak jego.", "Żeby odebrać swoje pieniądze.", "Żeby go nastraszyć dla zabawy.", "Żeby zaprosić go na obiad."], ex: "Marley zapowiada odwiedziny trzech duchów. Bez nich Scrooge nie może uniknąć drogi, którą idzie Marley." },
+    { id: "1-14", l: 1, t: "single", q: "Ilu duchów odwiedziny zapowiada Marley?", o: ["trzech", "dwóch", "pięciu", "jednego"], ex: "Marley zapowiada trzy duchy: pierwszy przyjdzie, gdy zegar wybije pierwszą." },
+    { id: "1-15", l: 1, t: "tf", q: "Scrooge na początku nie wierzy w ducha i myśli, że to skutek niestrawności.", a: true, ex: "Scrooge mówi, że duch to może kawałek niestrawionej wołowiny albo musztardy." },
+    { id: "1-16", l: 1, t: "tf", q: "Przez okno Scrooge widzi wiele dusz w łańcuchach, które chcą pomóc ludziom, ale już nie mogą.", a: true, ex: "Ich kara polega na tym, że nie mogą już pomagać ludziom, choć bardzo chcą." },
+
+    /* ---------- STROFA II ---------- */
+    { id: "2-01", l: 2, t: "single", q: "Jak wyglądał pierwszy duch (przeszłości)?", o: ["Był podobny jednocześnie do dziecka i starca, a z jego głowy biło jasne światło.", "Był wielkim olbrzymem w zielonej szacie.", "Był okryty czarnym płaszczem i milczał.", "Wyglądał jak Marley."], ex: "Duch miał też czapkę w kształcie gasidła, którą mógł zgasić swoje światło." },
+    { id: "2-02", l: 2, t: "single", q: "Pierwszy duch zabiera Scrooge'a do:", o: ["jego przeszłości", "domu Cratchitów w tym roku", "przyszłości", "Ameryki"], ex: "To Duch Minionych Świąt. Pokazuje Scrooge'owi jego dzieciństwo i młodość." },
+    { id: "2-03", l: 2, t: "single", q: "Jak mały Scrooge spędzał święta w szkole?", o: ["Samotnie, czytając książki, bo nikt go nie zabrał do domu.", "Na wesołym balu z przyjaciółmi.", "Z rodzicami w pałacu.", "Na łyżwach z siostrą."], ex: "Samotny chłopiec czytał książki. Scrooge, oglądając to, wzruszył się i zaczął płakać." },
+    { id: "2-04", l: 2, t: "single", q: "O jakich bohaterach książek przypomina sobie Scrooge, gdy widzi siebie w szkole?", o: ["o Ali Babie i Robinsonie Crusoe", "o Harrym Potterze", "o Kubusiu Puchatku", "o Małym Księciu"], ex: "Czytając jako chłopiec, Scrooge przenosił się w świat baśni i przygód." },
+    { id: "2-05", l: 2, t: "single", q: "Kto przyjeżdża do szkoły, żeby zabrać małego Ebenezera do domu?", o: ["jego młodsza siostra Fan", "Jacob Marley", "pan Fezziwig", "Bob Cratchit"], ex: "Fan mówi, że ojciec jest teraz łagodniejszy i brat może wrócić do domu." },
+    { id: "2-06", l: 2, t: "single", q: "Fan, siostra Scrooge'a, była matką:", o: ["Freda", "Boba Cratchita", "Tima", "Belli"], ex: "Fan zmarła jako dorosła kobieta. Zostawiła syna Freda, siostrzeńca Scrooge'a." },
+    { id: "2-07", l: 2, t: "single", q: "Kim był pan Fezziwig?", o: ["dobrym, wesołym szefem, u którego młody Scrooge terminował", "nauczycielem w szkole Scrooge'a", "ojcem Belli", "bratem Marleya"], ex: "Fezziwig wyprawiał dla pracowników wesoły bal wigilijny." },
+    { id: "2-08", l: 2, t: "single", q: "Czego Scrooge uczy się, oglądając bal u Fezziwiga?", o: ["że szef może dawać ludziom radość niewielkim kosztem – dobrym słowem i sercem", "że trzeba oszczędzać na wszystkim", "że bale to strata pieniędzy", "że pracownicy są leniwi"], ex: "Scrooge przyznaje, że Fezziwig dawał szczęście, które było warte fortunę. Myśli wtedy o swoim urzędniku, Bobie." },
+    { id: "2-09", l: 2, t: "single", q: "Dlaczego narzeczona (Bella) zerwała ze Scrooge'em?", o: ["Bo pokochał pieniądze bardziej niż ją – zastąpił ją „złoty bożek”.", "Bo wyjechał do Ameryki.", "Bo był biedny.", "Bo zakochała się w Marleyu."], ex: "Bella mówi, że w jego sercu miejsce miłości zajęła chęć zysku." },
+    { id: "2-10", l: 2, t: "single", q: "Co pokazuje ostatnia scena z przeszłości?", o: ["Bellę z mężem i gromadką dzieci w szczęśliwym domu", "pogrzeb Marleya", "Scrooge'a jako dziecko na łyżwach", "bal u Freda"], ex: "Scrooge widzi rodzinne szczęście, które mógł mieć. Ten widok sprawia mu ból." },
+    { id: "2-11", l: 2, t: "single", q: "Jak kończy się wizyta pierwszego ducha?", o: ["Scrooge naciska na ducha czapką-gasidłem, żeby zgasić jego światło.", "Duch odlatuje przez komin.", "Duch zamienia się w Marleya.", "Scrooge budzi się w kantorze."], ex: "Scrooge nie chce więcej oglądać przeszłości. Zasypia wyczerpany." },
+    { id: "2-12", l: 2, t: "tf", q: "Oglądając siebie jako samotnego chłopca, Scrooge żałuje, że poprzedniego wieczoru przegonił chłopca, który śpiewał kolędę pod jego drzwiami.", a: true, ex: "To pierwszy znak przemiany: Scrooge zaczyna współczuć." },
+
+    /* ---------- STROFA III ---------- */
+    { id: "3-01", l: 3, t: "single", q: "Jak wyglądał drugi duch (teraźniejszości)?", o: ["Był wesołym olbrzymem w zielonej szacie obszytej futrem, otoczonym górą jedzenia.", "Był małym starcem z dziecięcą twarzą.", "Był okryty czarnym całunem.", "Był szkieletem w łańcuchach."], ex: "Duch Obecnych Świąt siedział na tronie z jedzenia i trzymał pochodnię podobną do rogu obfitości." },
+    { id: "3-02", l: 3, t: "tf", q: "Drugi duch miał bardzo wielu starszych braci – ponad tysiąc osiemset.", a: true, ex: "Każdy rok ma swojego ducha świąt. Ten jest najmłodszy, bo odpowiada bieżącemu rokowi." },
+    { id: "3-03", l: 3, t: "single", q: "Do czyjego domu drugi duch zabiera Scrooge'a w pierwszej kolejności?", o: ["do domu Boba Cratchita", "do domu Belli", "do szkoły Scrooge'a", "na cmentarz"], ex: "Cratchitowie są biedni, ale kochają się i cieszą świętami." },
+    { id: "3-04", l: 3, t: "single", q: "Co jedli Cratchitowie na świąteczny obiad?", o: ["gęś i pudding", "indyka i kawior", "tylko chleb", "karpia i barszcz"], ex: "Gęś była mała, ale cała rodzina się nią zachwycała. Potem był pudding." },
+    { id: "3-05", l: 3, t: "single", q: "Kim był Tim (Mały Tim)?", o: ["chorym, kalekim synkiem Boba Cratchita, chodzącym o kuli", "siostrzeńcem Scrooge'a", "uczniem z klasy Scrooge'a", "synem Belli"], ex: "Mały Tim był chory, ale pogodny i dobry. Ojciec nosił go na ramieniu." },
+    { id: "3-06", l: 3, t: "single", q: "Słowa „Niech nam Bóg błogosławi, każdemu z nas!” wypowiada:", o: ["Mały Tim", "Scrooge", "duch Marleya", "Fred"], ex: "Te słowa padają przy świątecznym stole Cratchitów i zamykają całą książkę." },
+    { id: "3-07", l: 3, t: "single", q: "Co duch mówi Scrooge'owi o przyszłości Tima?", o: ["Jeśli nic się nie zmieni, w domu zostanie puste miejsce i kula bez właściciela – Tim umrze.", "Tim wyzdrowieje bez pomocy.", "Tim zostanie bogatym kupcem.", "Tim wyjedzie do szkoły."], ex: "Duch przypomina Scrooge'owi jego własne słowa o tym, że biedni zmniejszą nadmiar ludności." },
+    { id: "3-08", l: 3, t: "single", q: "Za kogo Bob Cratchit wznosi toast przy świątecznym stole?", o: ["za pana Scrooge'a, „fundatora uczty”", "za królową", "za Freda", "za Marleya"], ex: "Pani Cratchit protestuje, ale wypija toast ze względu na Boga i święta. Bob umie przebaczać." },
+    { id: "3-09", l: 3, t: "multi", q: "Zaznacz miejsca, które drugi duch pokazuje Scrooge'owi.", o: [["dom Cratchitów", true], ["przyjęcie u Freda", true], ["chatę górników", true], ["latarnię morską i statek na morzu", true], ["szkołę, do której chodził Scrooge", false], ["grób Scrooge'a", false]], ex: "Duch pokazuje, że święta obchodzą wszędzie, nawet w biednych i trudnych miejscach. Szkoła należy do przeszłości, a grób do przyszłości." },
+    { id: "3-10", l: 3, t: "single", q: "Jak goście u Freda mówią o Scroogu?", o: ["Śmieją się z niego, ale Fred mu współczuje i co roku będzie go zapraszał.", "Nienawidzą go i chcą go ukarać.", "Wcale o nim nie mówią.", "Chwalą jego hojność."], ex: "Fred uważa, że Scrooge sam najbardziej traci na swoim zachowaniu. Wznosi toast za jego zdrowie." },
+    { id: "3-11", l: 3, t: "single", q: "Jakie odgadywane hasło wymyślił Fred w zabawie „Tak i nie”?", o: ["wuja Scrooge'a", "Boba Cratchita", "ducha Marleya", "świątecznego indyka"], ex: "Hasłem było zwierzę, które warczy i mruczy, mieszka w Londynie i chodzi po ulicach. Chodziło o wuja Scrooge'a." },
+    { id: "3-12", l: 3, t: "single", q: "Kogo duch ukrywał pod swoją szatą?", o: ["dwoje wychudzonych dzieci: Niewiedzę i Nędzę", "Małego Tima", "dwa koty", "Marleya"], ex: "Chłopiec to Niewiedza, a dziewczynka to Nędza. Duch każe strzec się zwłaszcza chłopca, czyli Niewiedzy." },
+    { id: "3-13", l: 3, t: "tf", q: "Scrooge prosi ducha, żeby pozwolił mu zostać na przyjęciu u Freda jeszcze chwilę.", a: true, ex: "Scrooge bawi się razem z gośćmi i zgaduje, choć nikt go nie słyszy. To kolejny znak przemiany." },
+    { id: "3-14", l: 3, t: "tf", q: "Drugi duch żył tylko jeden dzień – do północy.", a: true, ex: "Duch szybko się starzeje, a gdy wybija północ, znika." },
+
+    /* ---------- STROFA IV ---------- */
+    { id: "4-01", l: 4, t: "single", q: "Jak wyglądał trzeci duch (przyszłości)?", o: ["Był okryty czarnym płaszczem, widać było tylko jego wyciągniętą rękę; nie odzywał się.", "Był wesołym olbrzymem w zielonym płaszczu.", "Był dzieckiem z płomieniem na głowie.", "Był Marleyem w łańcuchach."], ex: "Duch przyszłości milczy i wskazuje drogę ręką. Scrooge boi się go najbardziej." },
+    { id: "4-02", l: 4, t: "single", q: "O czym rozmawiają kupcy na giełdzie?", o: ["o czyjejś śmierci – obojętnie, żartując, że pójdą na pogrzeb tylko jeśli będzie poczęstunek", "o świątecznych prezentach", "o chorobie Tima", "o ślubie Freda"], ex: "Nikt nie żałuje zmarłego. Scrooge jeszcze nie wie, że chodzi o niego." },
+    { id: "4-03", l: 4, t: "single", q: "Co dzieje się w sklepie starego handlarza Joego?", o: ["Służąca, praczka i pomocnik przedsiębiorcy pogrzebowego sprzedają rzeczy ukradzione zmarłemu.", "Ludzie kupują prezenty dla Tima.", "Fred kupuje indyka.", "Kupcy dzielą spadek Marleya."], ex: "Zabrali nawet zasłony od łóżka i koszulę zmarłego, bo nikt go nie kochał i nikt nie pilnował jego rzeczy." },
+    { id: "4-04", l: 4, t: "single", q: "Kto cieszy się ze śmierci bogacza?", o: ["małżeństwo, które było mu winne pieniądze – ich dług może zostać odłożony", "Fred", "Bob Cratchit", "Bella"], ex: "Jedyne uczucie po jego śmierci to ulga dłużników. Pokazuje to, jak Scrooge żył." },
+    { id: "4-05", l: 4, t: "single", q: "Jaką smutną scenę u Cratchitów pokazuje trzeci duch?", o: ["Rodzina opłakuje śmierć Małego Tima.", "Bob traci pracę.", "Dom Cratchitów się spalił.", "Cratchitowie wyjeżdżają."], ex: "Bob płacze, ale rodzina obiecuje sobie, że nie zapomni Tima i będzie dla siebie dobra." },
+    { id: "4-06", l: 4, t: "single", q: "Co Scrooge zobaczył na zaniedbanym nagrobku na cmentarzu?", o: ["swoje własne imię i nazwisko: Ebenezer Scrooge", "imię Tima", "imię Marleya", "nic – nagrobek był pusty"], ex: "Wtedy Scrooge zrozumiał, że to on był samotnym zmarłym, którego nikt nie żałował." },
+    { id: "4-07", l: 4, t: "single", q: "Co Scrooge obiecuje przy swoim grobie?", o: ["Że będzie czcił święta w sercu i żył przeszłością, teraźniejszością i przyszłością – nie zapomni lekcji duchów.", "Że kupi większy grobowiec.", "Że wyjedzie z Londynu.", "Że nigdy więcej nie wyjdzie z domu."], ex: "Scrooge pyta, czy to, co widzi, musi się stać, czy tylko może się stać. Prosi o szansę zmiany." },
+    { id: "4-08", l: 4, t: "tf", q: "Trzeci duch odpowiada Scrooge'owi długimi przemowami.", a: false, ex: "Fałsz. Duch przyszłości w ogóle się nie odzywa i tylko wskazuje ręką." },
+    { id: "4-09", l: 4, t: "tf", q: "Scrooge szybko domyśla się, że zmarłym, o którym mówią ludzie, jest on sam.", a: false, ex: "Fałsz. Scrooge długo myśli, że to ktoś inny. Prawdę poznaje dopiero przy grobie." },
+
+    /* ---------- STROFA V ---------- */
+    { id: "5-01", l: 5, t: "single", q: "Gdzie Scrooge budzi się po wizycie trzeciego ducha?", o: ["we własnym łóżku, a zasłony są na miejscu", "na cmentarzu", "w kantorze", "u Freda"], ex: "Scrooge cieszy się, że ma jeszcze czas, żeby się zmienić." },
+    { id: "5-02", l: 5, t: "single", q: "Jaki jest dzień, gdy Scrooge się budzi?", o: ["Boże Narodzenie – duchy zrobiły wszystko w jedną noc", "Nowy Rok", "dzień po świętach", "Wielkanoc"], ex: "Chłopiec na ulicy mówi mu, że jest Boże Narodzenie." },
+    { id: "5-03", l: 5, t: "single", q: "Co Scrooge każe kupić chłopcu z ulicy?", o: ["wielkiego indyka wiszącego w sklepie u drobiarza – dla Cratchitów", "gęś dla siebie", "zabawki dla Tima", "kwiaty dla Belli"], ex: "Indyk był tak wielki, że trzeba było posłać go dorożką. Scrooge wysyła go anonimowo." },
+    { id: "5-04", l: 5, t: "tf", q: "Scrooge wysyła indyka Cratchitom i podpisuje się, żeby Bob wiedział, od kogo jest prezent.", a: false, ex: "Fałsz. Scrooge chce, żeby Bob nie wiedział, kto przysłał indyka." },
+    { id: "5-05", l: 5, t: "single", q: "Co Scrooge robi, gdy spotyka na ulicy pana, który zbierał datki dla ubogich?", o: ["Obiecuje mu bardzo dużą sumę na biednych.", "Udaje, że go nie widzi.", "Każe mu odejść.", "Prosi go o pożyczkę."], ex: "Suma jest tak duża, że pan aż nie wierzy własnym uszom." },
+    { id: "5-06", l: 5, t: "single", q: "Gdzie Scrooge spędza świąteczny obiad?", o: ["u siostrzeńca Freda", "sam w domu", "w kantorze", "u Cratchitów"], ex: "Fred przyjmuje go serdecznie, a Scrooge świetnie się bawi." },
+    { id: "5-07", l: 5, t: "single", q: "Co dzieje się nazajutrz, gdy Bob spóźnia się do pracy?", o: ["Scrooge najpierw udaje gniew, a potem podnosi mu pensję i obiecuje pomóc jego rodzinie.", "Scrooge go zwalnia.", "Scrooge obcina mu pensję.", "Scrooge w ogóle nie przychodzi do kantoru."], ex: "Bob jest przerażony, ale Scrooge mówi mu, że od teraz będzie zarabiał więcej." },
+    { id: "5-08", l: 5, t: "single", q: "Jak zakończył się los Małego Tima?", o: ["Tim nie umarł, a Scrooge stał się dla niego drugim ojcem.", "Tim umarł, jak przepowiedział duch.", "Tim wyjechał za granicę.", "Nie wiadomo."], ex: "Przyszłość pokazana przez ducha była tylko ostrzeżeniem. Przemiana Scrooge'a ją zmieniła." },
+    { id: "5-09", l: 5, t: "tf", q: "Niektórzy ludzie śmiali się z przemiany Scrooge'a, ale on się tym nie przejmował.", a: true, ex: "Scrooge wiedział, że ludzie z początku zawsze się z czegoś śmieją. Jego serce się radowało." },
+    { id: "5-10", l: 5, t: "tf", q: "Po przemianie duchy już nigdy więcej nie odwiedziły Scrooge'a.", a: true, ex: "Narrator mówi, że Scrooge nie miał więcej do czynienia z duchami. Za to o nikim nie mówiono, że lepiej od niego obchodzi święta." },
+    { id: "5-11", l: 5, t: "order", q: "Ułóż wydarzenia ostatniej strofy w kolejności.", items: ["Scrooge budzi się we własnym łóżku", "wysyła wielkiego indyka do Cratchitów", "obiecuje dużą sumę na biednych", "je świąteczny obiad u Freda", "podnosi pensję Bobowi"], ex: "Tak wygląda kolejność zdarzeń w strofie V." },
+
+    /* ---------- pytania otwarte z kluczem (tylko w ćwiczeniach) ---------- */
+    { id: "O-01", l: 6, t: "open", q: "Scharakteryzuj Ebenezera Scrooge'a przed przemianą i po niej.", key: ["Przed: skąpy, chciwy, liczy tylko pieniądze.", "Przed: samotny, zimny, nieuprzejmy, odpycha rodzinę (Freda).", "Przed: nieczuły na biedę – odmawia datków, źle traktuje Boba.", "Po: hojny – indyk dla Cratchitów, datek dla ubogich, podwyżka dla Boba.", "Po: życzliwy i radosny, odwiedza Freda, staje się drugim ojcem dla Tima.", "Przykłady z tekstu do każdej cechy."], ex: "Dobra charakterystyka podaje cechy z przykładami z tekstu i wyjaśnia, co spowodowało zmianę." },
+    { id: "O-02", l: 6, t: "open", q: "Wyjaśnij, co sprawiło, że Scrooge się zmienił.", key: ["Ostrzeżenie Marleya i jego łańcuch.", "Przeszłość: samotne dzieciństwo, Fan, Fezziwig, utracona Bella – przypomniał sobie, jaki był.", "Teraźniejszość: zobaczył radość ubogich Cratchitów i chorobę Tima.", "Przyszłość: samotna śmierć bez żalu bliskich, śmierć Tima, własny grób.", "Zrozumiał, że przyszłość można jeszcze zmienić."], ex: "Każdy duch pokazał mu coś innego, a przemiana zachodziła stopniowo." },
+    { id: "O-03", l: 1, t: "open", q: "Wyjaśnij, co symbolizuje łańcuch Marleya.", key: ["Łańcuch to kara za życie poświęcone pieniądzom i interesom.", "Marley sam go wykuł za życia – swoimi wyborami.", "Składa się z kasetek, kluczy, ksiąg, sakiewek – symboli chciwości.", "Scrooge dźwiga podobny, jeszcze dłuższy łańcuch."], ex: "Łańcuch pokazuje, że czyny i chciwość „wiążą” człowieka." },
+    { id: "O-04", l: 3, t: "open", q: "Opisz rodzinę Cratchitów i porównaj ją ze Scrooge'em.", key: ["Cratchitowie są biedni, ale kochający i radośni.", "Cieszą się małą gęsią i puddingiem – doceniają to, co mają.", "Bob jest dobry i przebacza – wznosi toast za Scrooge'a.", "Scrooge jest bogaty, ale samotny i nieszczęśliwy.", "Wniosek: szczęście nie zależy od pieniędzy."], ex: "Kontrast między bogatym, samotnym Scrooge'em a biedną, szczęśliwą rodziną to jeden z głównych tematów utworu." },
+    { id: "O-05", l: 6, t: "open", q: "Jaka jest rola każdego z trzech duchów?", key: ["Duch przeszłości przypomina Scrooge'owi, kim był i co stracił.", "Duch teraźniejszości pokazuje radość świąt i biedę innych, w tym Cratchitów i Tima.", "Duch przyszłości pokazuje skutki jego życia: samotną śmierć i śmierć Tima.", "Razem prowadzą go krok po kroku do przemiany."], ex: "Każdy duch odpowiada innemu czasowi i pokazuje inną stronę życia Scrooge'a." },
+    { id: "O-06", l: 6, t: "open", q: "Napisz, czego uczy „Opowieść wigilijna” i czy to przesłanie jest aktualne dzisiaj.", key: ["Nigdy nie jest za późno na zmianę.", "Trzeba pomagać potrzebującym i dzielić się.", "Ludzie i rodzina są ważniejsi niż pieniądze.", "Święta to czas dobroci i pojednania.", "Własne zdanie: czy aktualne – z przykładem z dzisiejszego życia."], ex: "W wypowiedzi trzeba podać przesłanie i uzasadnić własne zdanie." },
+  ];
+
+  /* ---------- tabele do generatorów i fiszek ---------- */
+  const CHAR = [
+    ["Ebenezer Scrooge", "bogaty skąpiec, właściciel kantoru, który przechodzi przemianę"],
+    ["Jacob Marley", "zmarły wspólnik Scrooge'a, który przychodzi jako duch w łańcuchach"],
+    ["Bob Cratchit", "ubogi, dobry urzędnik w kantorze Scrooge'a"],
+    ["Mały Tim", "chory synek Boba, chodzący o kuli"],
+    ["Fred", "wesoły siostrzeniec Scrooge'a, co roku zapraszający go na święta"],
+    ["Fan", "młodsza siostra Scrooge'a, matka Freda"],
+    ["pan Fezziwig", "wesoły i dobry szef młodego Scrooge'a, wyprawiał bal wigilijny"],
+    ["Bella", "dawna narzeczona Scrooge'a, która zerwała z nim przez jego chciwość"],
+    ["pani Cratchit", "żona Boba, niechętnie wznosi toast za Scrooge'a"],
+    ["stary Joe", "handlarz, któremu sprzedano rzeczy zmarłego Scrooge'a"],
+  ];
+  const SPIRIT = [
+    ["duch Marleya", "zapowiada trzy duchy i ostrzega przed losem kogoś skutego łańcuchem"],
+    ["pierwszy duch (Minionych Świąt)", "pokazuje szkołę, siostrę Fan, bal u Fezziwiga i rozstanie z Bellą"],
+    ["drugi duch (Obecnych Świąt)", "pokazuje święta u Cratchitów, przyjęcie u Freda i dzieci Niewiedzę i Nędzę"],
+    ["trzeci duch (Przyszłych Świąt)", "pokazuje rozmowy o czyjejś śmierci, śmierć Tima i grób Scrooge'a"],
+  ];
+  const SPIRIT_LOOK = [
+    ["pierwszy duch (Minionych Świąt)", "podobny do dziecka i starca, ze światłem bijącym z głowy"],
+    ["drugi duch (Obecnych Świąt)", "wesoły olbrzym w zielonej szacie, otoczony jedzeniem"],
+    ["trzeci duch (Przyszłych Świąt)", "milczący, w czarnym płaszczu, widać tylko rękę"],
+    ["duch Marleya", "przezroczysty, skuty łańcuchem z kasetek i kłódek"],
+  ];
+  /* oś zdarzeń całego utworu: s = strofa, when = kiedy, t = wydarzenie, core = używane w zadaniach „ułóż w kolejności” */
+  const TL = [
+    { s: 1, when: "Wigilia, po południu", t: "W zimnym kantorze Scrooge nie pozwala Bobowi dołożyć węgla", core: 1 },
+    { s: 1, when: "Wigilia, po południu", t: "Fred zaprasza wuja na świąteczny obiad, a Scrooge mówi, że święta to bzdura", core: 1 },
+    { s: 1, when: "Wigilia, po południu", t: "Scrooge odprawia panów zbierających datki dla biednych", core: 1 },
+    { s: 1, when: "Wigilia, zamknięcie kantoru", t: "Bob dostaje wolne, ale ma nazajutrz przyjść wcześniej", core: 0 },
+    { s: 1, when: "Wigilia, wieczór", t: "W kołatce na drzwiach Scrooge widzi twarz Marleya", core: 1 },
+    { s: 1, when: "Wigilia, noc", t: "Duch Marleya w łańcuchach zapowiada trzy duchy", core: 1 },
+    { s: 2, when: "noc – zegar wybija pierwszą", t: "Przychodzi pierwszy duch – duch przeszłości", core: 1 },
+    { s: 2, when: "podróż w przeszłość", t: "Scrooge widzi siebie jako samotnego chłopca w szkole", core: 1 },
+    { s: 2, when: "podróż w przeszłość", t: "Siostra Fan zabiera małego Ebenezera do domu", core: 0 },
+    { s: 2, when: "podróż w przeszłość", t: "Bal wigilijny u pana Fezziwiga", core: 1 },
+    { s: 2, when: "podróż w przeszłość", t: "Narzeczona Bella zrywa zaręczyny", core: 1 },
+    { s: 2, when: "koniec wizyty", t: "Scrooge gasi ducha czapką i zasypia", core: 0 },
+    { s: 3, when: "noc – znów wybija pierwsza", t: "Przychodzi drugi duch – wesoły olbrzym w zielonej szacie", core: 1 },
+    { s: 3, when: "Boże Narodzenie (teraźniejszość)", t: "Święta u Cratchitów: gęś, pudding, Mały Tim i toast za Scrooge'a", core: 1 },
+    { s: 3, when: "Boże Narodzenie (teraźniejszość)", t: "Święta u górników, w latarni morskiej i na statku", core: 0 },
+    { s: 3, when: "Boże Narodzenie (teraźniejszość)", t: "Przyjęcie u Freda i zabawa „Tak i nie”", core: 1 },
+    { s: 3, when: "przed północą", t: "Spod szaty ducha wychodzą Niewiedza i Nędza", core: 1 },
+    { s: 4, when: "o północy", t: "Przychodzi trzeci duch – milczący, w czarnym płaszczu", core: 1 },
+    { s: 4, when: "przyszłość", t: "Kupcy obojętnie rozmawiają o czyjejś śmierci", core: 1 },
+    { s: 4, when: "przyszłość", t: "Złodzieje sprzedają rzeczy zmarłego u starego Joego", core: 0 },
+    { s: 4, when: "przyszłość", t: "Cratchitowie opłakują Małego Tima", core: 1 },
+    { s: 4, when: "przyszłość", t: "Scrooge widzi na nagrobku swoje nazwisko i obiecuje się zmienić", core: 1 },
+    { s: 5, when: "Boże Narodzenie, rano", t: "Scrooge budzi się we własnym łóżku, szczęśliwy", core: 1 },
+    { s: 5, when: "Boże Narodzenie, rano", t: "Scrooge wysyła Cratchitom wielkiego indyka", core: 1 },
+    { s: 5, when: "Boże Narodzenie", t: "Scrooge obiecuje dużą sumę na biednych", core: 1 },
+    { s: 5, when: "Boże Narodzenie", t: "Scrooge je świąteczny obiad u Freda", core: 1 },
+    { s: 5, when: "następny dzień, rano", t: "Scrooge podnosi pensję spóźnionemu Bobowi", core: 1 },
+    { s: 5, when: "kolejne lata", t: "Tim żyje, a Scrooge staje się dla niego drugim ojcem", core: 1 },
+  ];
+  const TIMELINE = TL.filter((e) => e.core).map((e) => e.t);
+  const TL_STROFA = TL.filter((e) => e.core).map((e) => e.s);
+
+  const TERMS = [
+    ["Charles Dickens", "angielski pisarz XIX wieku, autor „Opowieści wigilijnej” (1843)", 6],
+    ["czas i miejsce akcji", "Londyn, XIX wiek; Wigilia i Boże Narodzenie (jedna noc z duchami)", 6],
+    ["strofa", "tak nazywają się części utworu (jest ich 5) – bo to „kolęda prozą”", 6],
+    ["narrator", "trzecioosobowy, wszechwiedzący, komentuje i zwraca się do czytelnika", 6],
+    ["fantastyka w utworze", "duchy i podróże w czasie; reszta świata jest realistyczna", 6],
+    ["przesłanie", "nigdy nie jest za późno na zmianę; ludzie ważniejsi niż pieniądze; trzeba pomagać innym", 6],
+    ["łańcuch Marleya", "kasetki, klucze, kłódki, księgi, sakiewki – kara za chciwość, „wykuty za życia”", 1],
+    ["Niewiedza i Nędza", "wychudzone dzieci spod szaty drugiego ducha; najbardziej trzeba strzec się Niewiedzy", 3],
+    ["„Niech nam Bóg błogosławi, każdemu z nas!”", "słowa Małego Tima – zamykają też całą książkę", 3],
+    ["indyk", "Scrooge wysyła go anonimowo Cratchitom w Boże Narodzenie", 5],
+    ["kołatka", "w niej Scrooge pierwszy raz zobaczył twarz Marleya", 1],
+    ["nagrobek", "duch przyszłości pokazał Scrooge'owi grób z jego własnym nazwiskiem", 4],
+  ];
+
+  const api = { LESSONS, Q, CHAR, SPIRIT, SPIRIT_LOOK, TL, TIMELINE, TL_STROFA, TERMS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.WigData = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script id="wig-engine">
+(function (root) {
+  "use strict";
+  const D = root.WigData || (typeof require !== "undefined" ? require("./wig_data.js") : null);
+
+  function makeRng(seed) {
+    if (seed == null) return Math.random;
+    let a = seed | 0;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
+  function shuffle(rng, arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function sample(rng, arr, n) { return shuffle(rng, arr).slice(0, n); }
+
+  /* ---------- normalizacja pytań statycznych ---------- */
+  function fromStatic(src, rng) {
+    const q = { key: src.id, l: src.l, p: src.p, t: src.t, q: src.q, ex: src.ex };
+    if (src.t === "single") {
+      q.opts = shuffle(rng, src.o.map((text, i) => ({ text, ok: i === 0 })));
+    } else if (src.t === "multi") {
+      q.opts = shuffle(rng, src.o.map((o) => ({ text: o[0], ok: o[1] })));
+    } else if (src.t === "tf") {
+      q.a = src.a;
+    } else if (src.t === "order") {
+      q.items = src.items.slice();
+      q.shuffled = shuffleNotIdentity(rng, src.items.map((_, i) => i));
+    } else if (src.t === "open") {
+      q.key_points = src.key.slice();
+    } else if (src.t === "match") {
+      q.left = src.pairs.map((p) => p[0]);
+      q.right = shuffle(rng, src.pairs.map((p) => p[1]).concat(src.extra || []));
+      q.answer = src.pairs.map((p) => q.right.indexOf(p[1]));
+    }
+    return q;
+  }
+  function shuffleNotIdentity(rng, idx) {
+    for (let i = 0; i < 20; i++) {
+      const s = shuffle(rng, idx);
+      if (s.some((v, k) => v !== k)) return s;
+    }
+    return idx.slice().reverse();
+  }
+  function single(key, l, p, qtext, correct, wrongs, ex, rng) {
+    return { key, l, p, t: "single", q: qtext, ex, opts: shuffle(rng, [{ text: correct, ok: true }].concat(wrongs.map((w) => ({ text: w, ok: false })))) };
+  }
+  function match(key, l, p, qtext, pairs, ex, rng, extra) {
+    const right = shuffle(rng, pairs.map((x) => x[1]).concat(extra || []));
+    return { key, l, p, t: "match", q: qtext, ex, left: pairs.map((x) => x[0]), right, answer: pairs.map((x) => right.indexOf(x[1])) };
+  }
+
+  /* ---------- generatory z tabel ---------- */
+  const has6 = (ls) => ls.indexOf(6) !== -1;
+  const GEN = [
+    { id: "char", w: 3, ok: has6, fn(rng) {
+      if (rng() < 0.5) {
+        const c = pick(rng, D.CHAR);
+        return single("char:" + c[0], 6, "Kim był(a) w utworze: " + c[0] + "?", c[1], sample(rng, D.CHAR.filter((x) => x !== c), 3).map((x) => x[1]), c[0] + " – " + c[1] + ".", rng);
+      }
+      const cs = sample(rng, D.CHAR, 4);
+      return match("charM:" + cs.map((x) => x[0]).join(","), 6, "Przyporządkuj postać do jej opisu.", cs.map((x) => [x[0], x[1]]), "Opisy wszystkich postaci znajdziesz w ściągawce „Bohaterowie”.", rng);
+    } },
+    { id: "spirit", w: 2, ok: (ls) => has6(ls) || ls.some((l) => l >= 1 && l <= 4), fn(rng) {
+      if (rng() < 0.5) {
+        const s = pick(rng, D.SPIRIT);
+        return single("spirit:" + s[0], 6, "Który duch: " + s[1] + "?", s[0], D.SPIRIT.filter((x) => x !== s).map((x) => x[0]), "Każdy duch pokazuje inny czas: przeszłość, teraźniejszość albo przyszłość. Marley tylko zapowiada ich wizyty.", rng);
+      }
+      return match("spiritM", 6, "Przyporządkuj ducha do tego, co pokazał lub zrobił.", D.SPIRIT.map((x) => [x[0], x[1]]), "Marley zapowiada duchy, duch przeszłości pokazuje młodość Scrooge'a, duch teraźniejszości pokazuje Cratchitów i Freda, a duch przyszłości pokazuje śmierć i grób.", rng);
+    } },
+    { id: "look", w: 1, ok: has6, fn(rng) {
+      return match("lookM", 6, "Przyporządkuj ducha do jego wyglądu.", D.SPIRIT_LOOK.map((x) => [x[0], x[1]]), "Wygląd duchów jest opisany na początku strof I–IV.", rng);
+    } },
+    { id: "timeline", w: 2, ok: (ls) => timelinePool(ls).length >= 3, fn(rng, ls) {
+      const pool = timelinePool(ls);
+      const n = Math.min(pool.length, rng() < 0.5 ? 4 : 5);
+      const idx = sample(rng, pool, n).sort((x, y) => x - y);
+      const items = idx.map((i) => D.TIMELINE[i]);
+      const q = { key: "tl:" + idx.join(","), l: has6(ls) ? 6 : D.TL_STROFA[idx[0]], t: "order", q: "Ułóż wydarzenia w kolejności, w jakiej następują w utworze.", items, ex: "Kolejność zdarzeń: " + items.join(" → ") + ". Całą oś czasu możesz odsłuchać nad zadaniami." };
+      q.shuffled = shuffleNotIdentity(rng, items.map((_, i) => i));
+      return q;
+    } },
+    { id: "next", w: 3, ok: (ls) => timelinePool(ls).length >= 4, fn(rng, ls) {
+      const pool = timelinePool(ls);
+      const k = Math.floor(rng() * (pool.length - 1));
+      const cur = pool[k], nxt = pool[k + 1];
+      const before = rng() < 0.5;
+      const a = before ? nxt : cur, ans = before ? cur : nxt;
+      const wr = sample(rng, pool.filter((i) => i !== cur && i !== nxt), 3);
+      return single("next:" + a + ":" + before, has6(ls) ? 6 : D.TL_STROFA[a], (before ? "Co wydarzyło się tuż PRZED tym zdarzeniem: „" : "Co wydarzyło się zaraz PO tym zdarzeniu: „") + D.TIMELINE[a] + "”?", D.TIMELINE[ans], wr.map((i) => D.TIMELINE[i]), "Kolejność: „" + D.TIMELINE[cur] + "” → „" + D.TIMELINE[nxt] + "”. Całą oś czasu znajdziesz nad zadaniami.", rng);
+    } },
+  ];
+  function timelinePool(ls) {
+    return D.TIMELINE.map((_, i) => i).filter((i) => has6(ls) || ls.indexOf(D.TL_STROFA[i]) !== -1);
+  }
+  function single(key, l, qtext, correct, wrongs, ex, rng) {
+    return { key, l, t: "single", q: qtext, ex, opts: shuffle(rng, [{ text: correct, ok: true }].concat(wrongs.map((w) => ({ text: w, ok: false })))) };
+  }
+  function match(key, l, qtext, pairs, ex, rng) {
+    const right = shuffle(rng, pairs.map((x) => x[1]));
+    return { key, l, t: "match", q: qtext, ex, left: pairs.map((x) => x[0]), right, answer: pairs.map((x) => right.indexOf(x[1])) };
+  }
+
+  /* ---------- wybór pytania ---------- */
+  function generate(opts) {
+    const rng = makeRng(opts && opts.seed != null ? opts.seed : null);
+    const lessons = (opts && opts.lessons) || [1, 2, 3, 4, 5, 6];
+    const noOpen = !!(opts && opts.noOpen);
+    const statics = D.Q.filter((q) => lessons.indexOf(q.l) !== -1 && !(noOpen && q.t === "open"));
+    const gens = GEN.filter((g) => g.ok(lessons));
+    const genWeight = gens.reduce((s, g) => s + g.w, 0);
+    const total = statics.length + genWeight * 3;
+    if (!total) return null;
+    let r = rng() * total;
+    if (r < statics.length || !gens.length) return fromStatic(statics[Math.floor(rng() * statics.length)], rng);
+    r = (r - statics.length) / 3;
+    for (const g of gens) { if (r < g.w) return g.fn(rng, lessons); r -= g.w; }
+    return gens[gens.length - 1].fn(rng, lessons);
+  }
+
+  function byKind(t) { return D.Q.filter((q) => q.t === t); }
+
+  /* ---------- ocena ---------- */
+  function maxPoints(q) { return q.t === "match" || q.t === "order" ? 2 : 1; }
+
+  /** user: single → index opts; tf → bool; multi → array of indices; order → array of item indices in chosen order; match → array of right indices; num → string */
+  function check(q, user) {
+    const max = maxPoints(q);
+    if (q.t === "single") {
+      if (user == null || !q.opts[user]) return { valid: false };
+      const ok = !!q.opts[user].ok;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: q.opts[user].text };
+    }
+    if (q.t === "tf") {
+      if (user !== true && user !== false) return { valid: false };
+      const ok = user === q.a;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: user ? "Prawda" : "Fałsz" };
+    }
+    if (q.t === "multi") {
+      if (!Array.isArray(user) || !user.length) return { valid: false };
+      const want = q.opts.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0).sort().join(",");
+      const got = user.slice().sort().join(",");
+      const ok = want === got;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: user.map((i) => q.opts[i].text).join("; ") };
+    }
+    if (q.t === "order") {
+      if (!Array.isArray(user) || user.length !== q.items.length) return { valid: false };
+      const good = user.filter((v, i) => v === i).length;
+      const ok = good === q.items.length;
+      const points = ok ? 2 : good >= q.items.length - 2 && q.items.length >= 3 ? 1 : 0;
+      return { valid: true, ok, points, max, userText: user.map((i) => q.items[i]).join(" → ") };
+    }
+    if (q.t === "match") {
+      if (!Array.isArray(user) || user.length !== q.left.length || user.some((v) => v == null || v < 0)) return { valid: false };
+      const good = user.filter((v, i) => v === q.answer[i]).length;
+      const ok = good === q.left.length;
+      const points = ok ? 2 : good === q.left.length - 1 ? 1 : 0;
+      return { valid: true, ok, points, max, good, userText: q.left.map((l, i) => l + " – " + q.right[user[i]]).join("; ") };
+    }
+    if (q.t === "open") {
+      if (!Array.isArray(user)) return { valid: false };
+      const need = Math.ceil(q.key_points.length * 2 / 3);
+      const ok = user.length >= need;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: user.length + "/" + q.key_points.length + " punktów z klucza" };
+    }
+    if (q.t === "num") {
+      const s = String(user == null ? "" : user).replace(/\s/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(s)) return { valid: false };
+      const ok = Number(s) === q.a;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: s + " " + (q.unit || "") };
+    }
+    return { valid: false };
+  }
+
+  function answerText(q) {
+    if (q.t === "single") return q.opts.find((o) => o.ok).text;
+    if (q.t === "tf") return q.a ? "Prawda" : "Fałsz";
+    if (q.t === "multi") return q.opts.filter((o) => o.ok).map((o) => o.text).join("; ");
+    if (q.t === "order") return q.items.join(" → ");
+    if (q.t === "match") return q.left.map((l, i) => l + " – " + q.right[q.answer[i]]).join("; ");
+    if (q.t === "num") return q.a + " " + (q.unit || "");
+    if (q.t === "open") return q.key_points.join(" ");
+    return "";
+  }
+
+  /* ---------- fiszki ---------- */
+  function flashcards(lessons) {
+    const out = [];
+    const add = (l, front, back) => { if (lessons.indexOf(l) !== -1 || lessons.indexOf(6) !== -1) out.push({ key: "fc:" + front, l, front, back }); };
+    D.TERMS.forEach((t) => add(t[2], t[0], t[1]));
+    D.CHAR.forEach((c) => add(6, c[0], c[1]));
+    D.SPIRIT.forEach((s, i) => add(i + 1, s[0], "<b>Wygląd:</b> " + D.SPIRIT_LOOK.find((x) => x[0] === s[0])[1] + ".<br><b>Co robi:</b> " + s[1] + "."));
+    return out;
+  }
+
+  const api = { generate, check, maxPoints, answerText, flashcards, GEN, fromStatic, byKind, makeRng, shuffle };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.WigEngine = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script id="wig-ui">
+(function () {
+  "use strict";
+  const E = window.WigEngine, D = window.WigData;
+  const $ = (id) => document.getElementById(id);
+  const STATS = "lucja-wig-stats-v1", WRONG = "lucja-wig-wrong-v1", EXAMS = "lucja-wig-exams-v1", CARDS = "lucja-wig-cards-v1";
+  const LETTERS = "ABCDEFGH";
+  const PRAISE = ["Brawo, dobrze!", "Świetnie, zgadza się!", "Super, poprawna odpowiedź!", "Tak trzymać!", "Doskonale!"];
+
+  function load(k, def) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? def : v; } catch (e) { return def; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  let stats = load(STATS, { c: 0, w: 0, byL: {} });
+  let wrong = load(WRONG, []); // pełne obiekty pytań
+  let mode = "practice";
+  let current = null, checked = false, sel = null, recent = [];
+  let exam = null, examCount = 15;
+  let deck = [], deckIdx = 0, known = load(CARDS, {});
+
+  const ROMAN = ["I", "II", "III", "IV", "V"];
+  const LN = (l) => (l === 6 ? "Całość" : "Strofa " + ROMAN[l - 1]);
+  function lessons() { return [1, 2, 3, 4, 5, 6].filter((l) => $("w-l" + l).checked); }
+
+  /* ---------- tabele ściągawki ---------- */
+  function fillCheat() {
+    $("w-char-table").innerHTML = "<thead><tr><th>Postać</th><th>Kim jest</th></tr></thead><tbody>" +
+      D.CHAR.map((c) => "<tr><td><b>" + c[0] + "</b></td><td>" + c[1] + "</td></tr>").join("") + "</tbody>";
+    $("w-spirit-table").innerHTML = "<thead><tr><th>Duch</th><th>Wygląd</th><th>Co pokazuje / robi</th></tr></thead><tbody>" +
+      D.SPIRIT.map((x) => "<tr><td><b>" + x[0] + "</b></td><td>" + D.SPIRIT_LOOK.find((y) => y[0] === x[0])[1] + "</td><td>" + x[1] + "</td></tr>").join("") + "</tbody>";
+  }
+
+  /* ---------- statystyki ---------- */
+  function renderStats() {
+    const t = stats.c + stats.w;
+    $("w-score").innerHTML = "Wynik: " + stats.c + "/" + t + (t ? " <span>· " + Math.round((stats.c / t) * 100) + "%</span>" : "");
+    $("w-lesson-stats").innerHTML = [1, 2, 3, 4, 5, 6].map((l) => {
+      const s = stats.byL[l];
+      if (!s || !(s.c + s.w)) return "";
+      return "<span>" + LN(l) + ": " + Math.round((s.c / (s.c + s.w)) * 100) + "% (" + s.c + "/" + (s.c + s.w) + ")</span>";
+    }).join("");
+    $("w-wrong-count").textContent = wrong.length ? "(" + wrong.length + ")" : "";
+  }
+  function record(q, ok) {
+    stats[ok ? "c" : "w"]++;
+    stats.byL[q.l] = stats.byL[q.l] || { c: 0, w: 0 };
+    stats.byL[q.l][ok ? "c" : "w"]++;
+    save(STATS, stats);
+    const i = wrong.findIndex((x) => x.key === q.key);
+    if (ok && i !== -1) wrong.splice(i, 1);
+    if (!ok && i === -1) { wrong.push(q); if (wrong.length > 60) wrong.shift(); }
+    save(WRONG, wrong);
+    renderStats();
+  }
+
+  /* ---------- rysowanie pytania ---------- */
+  function typeLabel(q) {
+    return { single: "Wybierz jedną odpowiedź", tf: "Prawda czy fałsz?", multi: "Zaznacz wszystkie poprawne", order: "Ustal kolejność", match: "Przyporządkuj", num: "Oblicz", open: "Pytanie otwarte – sprawdź się z kluczem" }[q.t];
+  }
+
+  function render(q, label) {
+    current = q; checked = false;
+    sel = q.t === "multi" || q.t === "open" ? [] : q.t === "order" ? [] : q.t === "match" ? q.left.map(() => -1) : null;
+    $("w-card").style.display = "";
+    $("w-q-cat").textContent = label;
+    $("w-q-text").textContent = q.q;
+    const area = $("w-answer-area");
+    let h = "";
+    if (q.t === "single") {
+      h = '<div class="b-opts">' + q.opts.map((o, i) => '<button type="button" class="b-opt" data-i="' + i + '"><span class="lt">' + LETTERS[i] + ".</span><span>" + esc(o.text) + "</span></button>").join("") + "</div>";
+    } else if (q.t === "tf") {
+      h = '<div class="b-tf"><button type="button" class="b-opt" data-v="1">P – prawda</button><button type="button" class="b-opt" data-v="0">F – fałsz</button></div>';
+    } else if (q.t === "multi") {
+      h = '<div class="b-opts">' + q.opts.map((o, i) => '<label class="b-opt" data-i="' + i + '"><input type="checkbox" data-i="' + i + '"><span>' + esc(o.text) + "</span></label>").join("") + "</div>";
+    } else if (q.t === "order") {
+      h = '<div class="small">Klikaj w kolejności. Kliknięcie wybranego elementu cofa go.</div><div class="b-order-chosen" id="w-ord-chosen"></div><div class="b-order-pool" id="w-ord-pool"></div>';
+    } else if (q.t === "match") {
+      h = '<table class="b-match"><tbody>' + q.left.map((l, i) => '<tr data-i="' + i + '"><td>' + esc(l) + '</td><td><select data-i="' + i + '" aria-label="' + esc(l) + '"><option value="-1">— wybierz —</option>' +
+        q.right.map((r, j) => '<option value="' + j + '">' + esc(r) + "</option>").join("") + "</select></td></tr>").join("") + "</tbody></table>";
+    } else if (q.t === "open") {
+      h = '<textarea id="w-open-txt" class="w-open-txt" rows="6" placeholder="Napisz odpowiedź w kilku zdaniach (albo powiedz ją na głos), a potem porównaj z kluczem."></textarea>' +
+        '<button type="button" class="btn btn-ghost" id="w-open-reveal">Pokaż klucz odpowiedzi</button>' +
+        '<div id="w-open-key" hidden><p class="small"><b>Zaznacz elementy, które znalazły się w Twojej odpowiedzi:</b></p><div class="b-opts">' +
+        q.key_points.map((k, i) => '<label class="b-opt" data-i="' + i + '"><input type="checkbox" data-i="' + i + '"><span>' + esc(k) + "</span></label>").join("") + "</div></div>";
+    } else if (q.t === "num") {
+      h = '<table class="btab" style="margin:0 0 6px;width:100%;"><thead><tr><th>' + q.table[0][0] + "</th><th>" + q.table[0][1] + "</th></tr></thead><tbody>" +
+        q.table.slice(1).map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>").join("") + "</tbody></table>" +
+        '<div class="b-num"><b>X =</b><input id="w-num-in" inputmode="numeric" autocomplete="off" aria-label="Wartość X"><span>' + q.unit + "</span></div>";
+    }
+    area.innerHTML = h;
+    // zdarzenia
+    if (q.t === "single") area.querySelectorAll(".b-opt").forEach((b) => b.addEventListener("click", () => { if (checked) return; sel = Number(b.dataset.i); submit(); }));
+    if (q.t === "tf") area.querySelectorAll(".b-opt").forEach((b) => b.addEventListener("click", () => { if (checked) return; sel = b.dataset.v === "1"; submit(); }));
+    if (q.t === "multi") area.querySelectorAll("input").forEach((c) => c.addEventListener("change", () => {
+      const i = Number(c.dataset.i);
+      sel = sel.filter((x) => x !== i); if (c.checked) sel.push(i);
+      c.closest(".b-opt").classList.toggle("sel", c.checked);
+    }));
+    if (q.t === "order") drawOrder();
+    if (q.t === "open") {
+      $("w-open-reveal").addEventListener("click", () => { $("w-open-key").hidden = false; $("w-open-reveal").hidden = true; $("w-btn-check").hidden = false; });
+      area.querySelectorAll("#w-open-key input").forEach((c) => c.addEventListener("change", () => {
+        const i = Number(c.dataset.i);
+        sel = sel.filter((x) => x !== i); if (c.checked) sel.push(i);
+        c.closest(".b-opt").classList.toggle("sel", c.checked);
+      }));
+    }
+    if (q.t === "match") area.querySelectorAll("select").forEach((s) => s.addEventListener("change", () => { sel[Number(s.dataset.i)] = Number(s.value); }));
+    $("w-btn-check").hidden = q.t === "single" || q.t === "tf" || q.t === "open";
+    $("w-btn-check").disabled = false;
+    $("w-btn-next").hidden = true;
+    const fb = $("w-feedback"); fb.className = "fb"; fb.innerHTML = "";
+    const first = area.querySelector("input,select,button"); if (first && q.t === "num") first.focus();
+    window.WigCurrent = q;
+    document.dispatchEvent(new CustomEvent("wig:render", { detail: q }));
+  }
+
+  function drawOrder() {
+    const q = current;
+    const chosen = $("w-ord-chosen"), pool = $("w-ord-pool");
+    chosen.innerHTML = sel.map((i, k) => '<button type="button" class="b-chip" data-i="' + i + '"><span class="n">' + (k + 1) + ".</span>" + esc(q.items[i]) + "</button>").join("");
+    pool.innerHTML = q.shuffled.filter((i) => sel.indexOf(i) === -1).map((i) => '<button type="button" class="b-chip" data-i="' + i + '">' + esc(q.items[i]) + "</button>").join("");
+    chosen.querySelectorAll(".b-chip").forEach((b) => b.addEventListener("click", () => { if (checked) return; sel = sel.filter((x) => x !== Number(b.dataset.i)); drawOrder(); }));
+    pool.querySelectorAll(".b-chip").forEach((b) => b.addEventListener("click", () => { if (checked) return; sel.push(Number(b.dataset.i)); drawOrder(); }));
+  }
+
+  function readUser() {
+    if (current.t === "num") return $("w-num-in").value;
+    return sel;
+  }
+
+  function markAnswers(res) {
+    const q = current, area = $("w-answer-area");
+    area.querySelectorAll("button,input,select").forEach((el) => (el.disabled = true));
+    if (q.t === "single") area.querySelectorAll(".b-opt").forEach((b) => {
+      const i = Number(b.dataset.i);
+      if (q.opts[i].ok) b.classList.add("right"); else if (i === sel) b.classList.add("wrong");
+    });
+    if (q.t === "tf") area.querySelectorAll(".b-opt").forEach((b) => {
+      const v = b.dataset.v === "1";
+      if (v === q.a) b.classList.add("right"); else if (v === sel) b.classList.add("wrong");
+    });
+    if (q.t === "multi") area.querySelectorAll(".b-opt").forEach((b) => {
+      const i = Number(b.dataset.i), picked = sel.indexOf(i) !== -1;
+      if (q.opts[i].ok) b.classList.add("right"); else if (picked) b.classList.add("wrong");
+    });
+    if (q.t === "match") area.querySelectorAll("tr").forEach((tr) => {
+      const i = Number(tr.dataset.i);
+      tr.classList.add(sel[i] === q.answer[i] ? "right" : "wrong");
+    });
+  }
+
+  function warn(msg) { const fb = $("w-feedback"); fb.className = "fb show hintonly"; fb.innerHTML = '<div class="title">' + msg + "</div>"; }
+
+  function submit() {
+    if (!current || checked) return;
+    const res = E.check(current, readUser());
+    if (!res.valid) {
+      warn(current.t === "match" ? "Dopasuj wszystkie elementy." : current.t === "order" ? "Ułóż wszystkie elementy." : current.t === "multi" ? "Zaznacz przynajmniej jedną odpowiedź." : "Wpisz liczbę.");
+      return;
+    }
+    if (exam && !exam.done) { exam.answers.push(res); exam.i++; if (exam.i < exam.total) showExamQ(); else finishExam(); return; }
+    checked = true;
+    record(current, res.ok);
+    markAnswers(res);
+    const fb = $("w-feedback");
+    const pg = "";
+    if (current.t === "open") {
+      fb.className = "fb show " + (res.ok ? "ok" : "bad");
+      fb.innerHTML = '<div class="title">' + (res.ok ? "Dobra odpowiedź! " : "Do uzupełnienia. ") + "Masz " + res.userText + ".</div>" +
+        (res.ok ? "" : "<p>Dopisz w myślach brakujące elementy klucza. Pytanie wróci w „Powtórce błędów”.</p>") + esc(current.ex);
+    } else if (res.ok) {
+      fb.className = "fb show ok";
+      fb.innerHTML = '<div class="title">' + PRAISE[Math.floor(Math.random() * PRAISE.length)] + "</div>" + esc(current.ex) + pg;
+    } else {
+      fb.className = "fb show bad";
+      const part = res.points > 0 ? "Prawie! (" + res.points + "/" + res.max + " pkt) " : "Nie tym razem. ";
+      fb.innerHTML = '<div class="title">' + part + "</div><p><b>Poprawnie:</b> " + esc(E.answerText(current)) + "</p>" + esc(current.ex) + pg;
+    }
+    $("w-btn-check").hidden = true;
+    $("w-btn-next").hidden = false;
+    $("w-btn-next").focus();
+    document.dispatchEvent(new CustomEvent("wig:answered"));
+  }
+
+  function next() {
+    const ls = lessons();
+    if (mode === "review") {
+      const pool = wrong.filter((q) => ls.indexOf(q.l) !== -1);
+      if (!pool.length) { $("w-card").style.display = "none"; current = null; showWarn("Brak błędów do powtórki w zaznaczonych częściach. Super!"); return; }
+      hideWarn();
+      const cand = pool.filter((q) => !current || q.key !== current.key);
+      const q = JSON.parse(JSON.stringify((cand.length ? cand : pool)[Math.floor(Math.random() * (cand.length ? cand.length : pool.length))]));
+      reshuffle(q);
+      render(q, "Powtórka · " + LN(q.l) + " · " + typeLabel(q));
+      return;
+    }
+    if (!ls.length) { $("w-card").style.display = "none"; current = null; showWarn("Zaznacz chociaż jedną część."); return; }
+    hideWarn();
+    let q;
+    for (let i = 0; i < 25; i++) { q = E.generate({ lessons: ls }); if (recent.indexOf(q.key) === -1) break; }
+    recent.push(q.key); if (recent.length > 30) recent.shift();
+    render(q, LN(q.l) + " · " + typeLabel(q));
+  }
+  function reshuffle(q) {
+    const sh = (a) => E.shuffle(Math.random, a);
+    if (q.t === "single" || q.t === "multi") q.opts = sh(q.opts);
+    if (q.t === "order") q.shuffled = sh(q.items.map((_, i) => i));
+    if (q.t === "match") { const pairs = q.left.map((l, i) => q.right[q.answer[i]]); q.right = sh(q.right); q.answer = pairs.map((r) => q.right.indexOf(r)); }
+  }
+  function showWarn(m) { $("w-warn").textContent = m; $("w-warn").classList.add("on"); }
+  function hideWarn() { $("w-warn").classList.remove("on"); }
+
+  /* ---------- tryby ---------- */
+  function setMode(m) {
+    if (exam && !exam.done) return;
+    mode = m; exam = null;
+    ["practice", "review", "cards", "exam"].forEach((x) => $("w-mode-" + x).setAttribute("aria-pressed", x === m ? "true" : "false"));
+    $("w-exam-summary").classList.remove("on");
+    $("w-exam-setup").classList.toggle("on", m === "exam");
+    $("w-cards").classList.toggle("on", m === "cards");
+    hideWarn();
+    if (m === "exam") { current = null; $("w-card").style.display = "none"; renderHistory(); }
+    else if (m === "cards") { current = null; $("w-card").style.display = "none"; buildDeck(); }
+    else next();
+  }
+
+  /* ---------- fiszki ---------- */
+  function buildDeck() {
+    const ls = lessons();
+    if (!ls.length) { showWarn("Zaznacz chociaż jedną część."); $("w-cards").classList.remove("on"); return; }
+    const all = E.flashcards(ls);
+    const unknown = all.filter((c) => !known[c.key]);
+    deck = E.shuffle(Math.random, unknown.length ? unknown : all);
+    deckIdx = 0;
+    $("w-cards").classList.add("on");
+    showCard();
+  }
+  function showCard() {
+    const ls = lessons();
+    const all = E.flashcards(ls);
+    const k = all.filter((c) => known[c.key]).length;
+    $("w-fc-progress").textContent = "Umiesz " + k + " z " + all.length + " fiszek." + (k === all.length ? " Wszystkie opanowane – brawo! Kolejne okrążenie dla utrwalenia." : "");
+    if (deckIdx >= deck.length) { buildDeck(); return; }
+    const c = deck[deckIdx];
+    $("w-fc-meta").textContent = LN(c.l) + " · fiszka " + (deckIdx + 1) + "/" + deck.length;
+    $("w-fc-front").textContent = c.front;
+    $("w-fc-back").innerHTML = c.back;
+    $("w-fc-back").hidden = true;
+    $("w-fc-show").hidden = false; $("w-fc-know").hidden = true; $("w-fc-again").hidden = true;
+    document.dispatchEvent(new CustomEvent("wig:card", { detail: { card: c, side: "front" } }));
+  }
+  function cardShow() { $("w-fc-back").hidden = false; $("w-fc-show").hidden = true; $("w-fc-know").hidden = false; $("w-fc-again").hidden = false; document.dispatchEvent(new CustomEvent("wig:card", { detail: { card: deck[deckIdx], side: "back" } })); }
+  function cardKnow() { known[deck[deckIdx].key] = 1; save(CARDS, known); deckIdx++; showCard(); }
+  function cardAgain() { const c = deck[deckIdx]; delete known[c.key]; save(CARDS, known); deck.push(c); deckIdx++; showCard(); }
+
+  /* ---------- sprawdzian ---------- */
+  function fmtTime(ms) { const t = Math.round(ms / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+  function gradeFor(pct) {
+    if (pct >= 96) return "celujący (6)";
+    if (pct >= 85) return "bardzo dobry (5)";
+    if (pct >= 70) return "dobry (4)";
+    if (pct >= 50) return "dostateczny (3)";
+    if (pct >= 30) return "dopuszczający (2)";
+    return "niedostateczny (1)";
+  }
+  function renderHistory() {
+    const l = load(EXAMS, []);
+    $("w-exam-history").innerHTML = l.slice().reverse().map((e) => "<li>" + esc(e.date) + " — " + e.pts + "/" + e.max + " pkt (" + e.pct + "%), czas " + esc(e.time) + "</li>").join("");
+  }
+  function buildExam(n, ls) {
+    const qs = [], keys = new Set();
+    // co najmniej ~20% zadań za 2 pkt (przyporządkowanie / kolejność)
+    const wantBig = Math.max(2, Math.round(n * 0.2));
+    let big = 0, guard = 0;
+    while (qs.length < n && guard++ < 2000) {
+      const q = E.generate({ lessons: ls, noOpen: true });
+      if (keys.has(q.key)) continue;
+      const isBig = q.t === "match" || q.t === "order";
+      if (!isBig && qs.length - big >= n - wantBig && big < wantBig) continue;
+      if (isBig && big >= wantBig + 2) continue;
+      keys.add(q.key); qs.push(q); if (isBig) big++;
+    }
+    // przeplot lekcji
+    return qs.sort((a, b) => a.l - b.l || Math.random() - 0.5);
+  }
+  function startExam() {
+    const ls = lessons();
+    if (!ls.length) { showWarn("Zaznacz chociaż jedną część."); return; }
+    hideWarn();
+    exam = { total: examCount, qs: buildExam(examCount, ls), answers: [], i: 0, start: Date.now(), done: false, ls };
+    document.body.classList.add("wexam");
+    $("w-exam-setup").classList.remove("on");
+    exam.timer = setInterval(updProg, 1000);
+    window.scrollTo({ top: $("w-quiz").offsetTop - 10 });
+    showExamQ();
+  }
+  function updProg() { if (exam && !exam.done) $("w-progress").textContent = "Pytanie " + (exam.i + 1) + " z " + exam.total + " · " + fmtTime(Date.now() - exam.start); }
+  function showExamQ() {
+    const q = exam.qs[exam.i];
+    render(q, "Pytanie " + (exam.i + 1) + " · " + typeLabel(q) + " · " + E.maxPoints(q) + " pkt");
+    $("w-btn-check").hidden = false;
+    $("w-btn-check").textContent = exam.i === exam.total - 1 ? "Zakończ" : "Dalej";
+    if (q.t === "single" || q.t === "tf") {
+      // w sprawdzianie: zaznacz, a potem „Dalej” (można zmienić zdanie)
+      const area = $("w-answer-area");
+      area.querySelectorAll(".b-opt").forEach((b) => {
+        const nb = b.cloneNode(true); b.replaceWith(nb);
+        nb.addEventListener("click", () => {
+          sel = q.t === "single" ? Number(nb.dataset.i) : nb.dataset.v === "1";
+          area.querySelectorAll(".b-opt").forEach((x) => x.classList.toggle("sel", x === nb));
+        });
+      });
+    }
+    updProg();
+  }
+  function stopExam() {
+    if (!exam || exam.done) return;
+    if (!confirm("Przerwać sprawdzian? Wynik nie zostanie zapisany.")) return;
+    clearInterval(exam.timer); exam = null;
+    document.body.classList.remove("wexam");
+    $("w-btn-check").textContent = "Sprawdź";
+    setMode("exam");
+  }
+  function finishExam() {
+    clearInterval(exam.timer); exam.done = true; current = null;
+    document.body.classList.remove("wexam");
+    $("w-btn-check").textContent = "Sprawdź";
+    $("w-card").style.display = "none";
+    $("w-progress").textContent = "";
+    let pts = 0, max = 0;
+    const byL = {}, wrongLines = [];
+    const rows = exam.qs.map((q, i) => {
+      const a = exam.answers[i];
+      pts += a.points; max += a.max;
+      byL[q.l] = byL[q.l] || { p: 0, m: 0 }; byL[q.l].p += a.points; byL[q.l].m += a.max;
+      record(q, a.ok);
+      if (!a.ok) wrongLines.push("- " + q.q + " → odp.: " + a.userText + "; poprawnie: " + E.answerText(q));
+      return '<tr class="' + (a.ok ? "ok" : "bad") + '"><td>' + (i + 1) + "</td><td>" + esc(q.q) +
+        (a.ok ? "" : "<details><summary>Wyjaśnienie</summary>" + esc(q.ex) + "</details>") +
+        "</td><td>" + esc(a.userText) + "</td><td>" + esc(E.answerText(q)) + '</td><td class="res">' + a.points + "/" + a.max + "</td></tr>";
+    }).join("");
+    const pct = Math.round((pts / max) * 100);
+    const entry = { date: new Date().toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" }), pts, max, pct, grade: gradeFor(pct), time: fmtTime(Date.now() - exam.start) };
+    const hist = load(EXAMS, []); hist.push(entry); save(EXAMS, hist.slice(-10));
+    const lLine = Object.keys(byL).map((l) => LN(Number(l)) + ": " + byL[l].p + "/" + byL[l].m).join(" · ");
+    const text = ["Sprawdzian — lektura: „Opowieść wigilijna”", "Data: " + entry.date, "Wynik: " + pts + "/" + max + " pkt (" + pct + "%) · ocena orientacyjna: " + entry.grade, "Czas: " + entry.time, lLine]
+      .concat(wrongLines.length ? ["Błędy:"].concat(wrongLines) : ["Bez błędów!"]).join("\n");
+    $("w-summary-box").innerHTML =
+      '<div class="sum-head"><span class="sum-score">' + pts + "/" + max + " pkt</span><span><strong>" + pct + "%</strong> · ocena orientacyjna: <strong>" + entry.grade + "</strong> · czas " + entry.time + "</span></div>" +
+      '<p class="lead" style="margin:0 0 6px;">' + lLine + ". Skala ocen jest orientacyjna — w Twojej szkole może być inna. Błędne pytania trafiły do „Powtórki błędów”.</p>" +
+      '<table class="sum-table"><thead><tr><th>#</th><th>Zadanie</th><th>Twoja odpowiedź</th><th>Poprawnie</th><th>pkt</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+      '<div class="sum-actions"><button type="button" class="btn btn-primary" id="w-btn-again">Nowy sprawdzian</button>' +
+      '<button type="button" class="btn btn-ghost" id="w-btn-copy">Kopiuj wynik</button>' +
+      '<button type="button" class="btn btn-ghost" id="w-btn-review">Powtórz błędy</button>' +
+      '<button type="button" class="btn btn-ghost" id="w-btn-back">Wróć do ćwiczeń</button></div>';
+    $("w-exam-summary").classList.add("on");
+    $("w-btn-again").addEventListener("click", () => setMode("exam"));
+    $("w-btn-back").addEventListener("click", () => setMode("practice"));
+    $("w-btn-review").addEventListener("click", () => setMode("review"));
+    $("w-btn-copy").addEventListener("click", (ev) => {
+      const btn = ev.currentTarget;
+      const done = () => { btn.textContent = "Skopiowano ✓"; setTimeout(() => (btn.textContent = "Kopiuj wynik"), 2000); };
+      const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    });
+    window.scrollTo({ top: $("w-quiz").offsetTop - 10 });
+  }
+
+  /* ---------- zdarzenia ---------- */
+  $("w-btn-check").addEventListener("click", submit);
+  $("w-btn-next").addEventListener("click", next);
+  $("w-btn-stop").addEventListener("click", stopExam);
+  $("w-btn-exam-start").addEventListener("click", startExam);
+  $("w-btn-reset").addEventListener("click", () => {
+    if (!confirm("Wyczyścić wyniki, listę błędów i postęp fiszek z lektury?")) return;
+    stats = { c: 0, w: 0, byL: {} }; wrong = []; known = {};
+    save(STATS, stats); save(WRONG, wrong); save(CARDS, known); renderStats();
+  });
+  ["practice", "review", "cards", "exam"].forEach((m) => $("w-mode-" + m).addEventListener("click", () => setMode(m)));
+  document.querySelectorAll(".w-count-btn").forEach((b) => b.addEventListener("click", () => {
+    examCount = Number(b.dataset.n);
+    document.querySelectorAll(".w-count-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  }));
+  [1, 2, 3, 4, 5, 6].forEach((l) => $("w-l" + l).addEventListener("change", () => {
+    if (mode === "cards") buildDeck(); else if ((mode === "practice" || mode === "review") && !checked) next();
+  }));
+  $("w-fc-show").addEventListener("click", cardShow);
+  $("w-fc-know").addEventListener("click", cardKnow);
+  $("w-fc-again").addEventListener("click", cardAgain);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !document.body.classList.contains("tab-wig") || !current) return;
+    if (e.target && (e.target.tagName === "BUTTON" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+    e.preventDefault();
+    if (!checked) submit(); else next();
+  });
+  document.addEventListener("tabchange", (e) => { if (e.detail === "wig" && mode === "practice" && !current) next(); });
+
+  fillCheat();
+  renderStats();
+  if (document.body.classList.contains("tab-wig")) next();
+})();
+</script>
+<script id="wig-audio">
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const D = window.WigData;
+  const ROMAN = ["I", "II", "III", "IV", "V"];
+  const ORD = ["pierwsza", "druga", "trzecia", "czwarta", "piąta"];
+  const LETTERS = "ABCDEFGH";
+
+  /* ---------- lektor (Web Speech API) ---------- */
+  const synth = window.speechSynthesis;
+  const canSpeak = !!synth && typeof window.SpeechSynthesisUtterance !== "undefined";
+  let voice = null;
+  function pickVoice() {
+    if (!canSpeak) return;
+    const vs = synth.getVoices();
+    voice = vs.find((v) => /^pl/i.test(v.lang) && /google|zosia|paulina|ewa|natural/i.test(v.name)) || vs.find((v) => /^pl/i.test(v.lang)) || null;
+  }
+  if (canSpeak) { pickVoice(); if ("onvoiceschanged" in synth) synth.onvoiceschanged = pickVoice; }
+  let rate = 0.95, runId = 0;
+  try { rate = Number(localStorage.getItem("lucja-wig-rate")) || 0.95; } catch (e) {}
+
+  function clearMarks() { document.querySelectorAll(".speaking").forEach((e) => e.classList.remove("speaking")); }
+  function stop() { runId++; if (canSpeak) synth.cancel(); clearMarks(); setPlaying(false); }
+  /** parts: [{text, el?, pause?}] */
+  function speak(parts, onDone) {
+    if (!canSpeak) return;
+    stop();
+    const my = runId;
+    let i = 0;
+    setPlaying(true);
+    const step = () => {
+      clearMarks();
+      if (my !== runId) return;
+      if (i >= parts.length) { setPlaying(false); if (onDone) onDone(); return; }
+      const p = parts[i++];
+      if (p.el) { p.el.classList.add("speaking"); p.el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      const u = new SpeechSynthesisUtterance(p.text);
+      u.lang = "pl-PL"; if (voice) u.voice = voice; u.rate = rate;
+      let done = false;
+      const next = () => { if (done) return; done = true; setTimeout(step, p.pause == null ? 250 : p.pause); };
+      u.onend = next; u.onerror = next;
+      synth.speak(u);
+    };
+    step();
+  }
+  const say = (text) => speak([{ text }]);
+  function setPlaying(on) { const b = $("w-tl-stop"); if (b) b.disabled = !on; }
+  const plain = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent.replace(/\s+/g, " ").trim(); };
+
+  /* ---------- oś czasu ---------- */
+  const list = $("w-tl-list");
+  const items = [];
+  function drawTimeline() {
+    let h = "", last = 0;
+    D.TL.forEach((e, i) => {
+      if (e.s !== last) {
+        if (last) h += "</ol></li>";
+        h += '<li class="w-tl-group" data-s="' + e.s + '"><div class="w-tl-head">Strofa ' + ROMAN[e.s - 1] + " – " + D.LESSONS[e.s].split("– ")[1] + '</div><ol class="w-tl-events">';
+        last = e.s;
+      }
+      h += '<li class="w-tl-ev" data-i="' + i + '" tabindex="0"><span class="w-tl-when">' + e.when + '</span><span class="w-tl-txt">' + e.t + "</span></li>";
+    });
+    h += "</ol></li>";
+    list.innerHTML = h;
+    list.querySelectorAll(".w-tl-ev").forEach((li) => {
+      items[Number(li.dataset.i)] = li;
+      li.addEventListener("click", () => {
+        if (li.classList.contains("covered")) { reveal(Number(li.dataset.i)); return; }
+        const e = D.TL[Number(li.dataset.i)];
+        speak([{ text: e.when + ". " + e.t + ".", el: li }]);
+      });
+    });
+  }
+  function playAll(fromS) {
+    const parts = [];
+    let last = 0;
+    D.TL.forEach((e, i) => {
+      if (fromS && e.s < fromS) return;
+      if (e.s !== last) {
+        parts.push({ text: "Strofa " + ORD[e.s - 1] + ". " + D.LESSONS[e.s].split("– ")[1] + ".", el: list.querySelector('.w-tl-group[data-s="' + e.s + '"] .w-tl-head'), pause: 400 });
+        last = e.s;
+      }
+      parts.push({ text: e.when + ". " + e.t + ".", el: items[i], pause: 450 });
+    });
+    speak(parts);
+  }
+
+  /* tryb nauki: zakryte wydarzenia, odkrywane po kolei */
+  let learn = false, nextIdx = 0;
+  function setLearn(on) {
+    learn = on; nextIdx = 0;
+    $("w-tl-learn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("w-tl-next").hidden = !on;
+    $("w-tl-hint").hidden = !on;
+    items.forEach((li) => li.classList.toggle("covered", on));
+    stop();
+    if (on) $("w-tl-hint").textContent = "Wydarzenia są zakryte. Najpierw powiedz na głos, co było dalej, a potem kliknij „Pokaż następne” i sprawdź.";
+  }
+  function reveal(i) {
+    const li = items[i];
+    if (!li) return;
+    li.classList.remove("covered");
+    const e = D.TL[i];
+    speak([{ text: e.t + ".", el: li }]);
+  }
+  function revealNext() {
+    while (nextIdx < items.length && !items[nextIdx].classList.contains("covered")) nextIdx++;
+    if (nextIdx >= items.length) { $("w-tl-hint").textContent = "Cała oś odkryta – brawo! Włącz tryb nauki jeszcze raz, żeby powtórzyć."; say("Brawo! Cała oś odkryta."); return; }
+    reveal(nextIdx);
+    nextIdx++;
+  }
+
+  /* ---------- czytanie pytań i fiszek ---------- */
+  function questionParts(q) {
+    const parts = [{ text: q.q }];
+    if (q.t === "single" || q.t === "multi") {
+      if (q.t === "multi") parts.push({ text: "Zaznacz wszystkie poprawne odpowiedzi." });
+      q.opts.forEach((o, i) => parts.push({ text: LETTERS[i] + ". " + o.text }));
+    } else if (q.t === "tf") {
+      parts.push({ text: "Prawda czy fałsz?" });
+    } else if (q.t === "match") {
+      parts.push({ text: "Połącz: " + q.left.join("; ") + "." });
+      parts.push({ text: "Z opisami: " + q.right.join("; ") + "." });
+    } else if (q.t === "order") {
+      parts.push({ text: "Ułóż w kolejności: " + q.shuffled.map((i) => q.items[i]).join("; ") + "." });
+    } else if (q.t === "open") {
+      parts.push({ text: "To pytanie otwarte. Odpowiedz własnymi słowami, a potem sprawdź klucz." });
+    }
+    return parts;
+  }
+  const auto = () => $("w-auto").checked;
+
+  document.addEventListener("wig:render", (ev) => {
+    stop();
+    const q = ev.detail;
+    if (q.t === "open") addDictation();
+    if (auto()) setTimeout(() => speak(questionParts(q)), 200);
+  });
+  document.addEventListener("wig:answered", () => {
+    if (auto()) setTimeout(() => say($("w-feedback").innerText), 150);
+  });
+  document.addEventListener("wig:card", (ev) => {
+    if (!auto()) return;
+    const c = ev.detail;
+    if (c.side === "front") say(c.card.front);
+    else say(c.card.front + ". " + plain(c.card.back));
+  });
+
+  /* ---------- dyktowanie odpowiedzi (rozpoznawanie mowy) ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function addDictation() {
+    const ta = $("w-open-txt");
+    if (!ta || !SR || $("w-mic")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "w-mic"; b.className = "btn btn-ghost"; b.textContent = "🎤 Powiedz odpowiedź";
+    ta.insertAdjacentElement("afterend", b);
+    let rec = null;
+    b.addEventListener("click", () => {
+      if (rec) { rec.stop(); return; }
+      stop();
+      rec = new SR();
+      rec.lang = "pl-PL"; rec.continuous = true; rec.interimResults = false;
+      rec.onresult = (e) => {
+        for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) ta.value += (ta.value && !/\s$/.test(ta.value) ? " " : "") + e.results[i][0].transcript;
+      };
+      rec.onend = () => { rec = null; b.textContent = "🎤 Powiedz odpowiedź"; b.classList.remove("rec"); };
+      rec.onerror = rec.onend;
+      try { rec.start(); b.textContent = "⏹ Zakończ nagrywanie"; b.classList.add("rec"); } catch (e) { rec = null; }
+    });
+  }
+
+  /* ---------- przyciski ---------- */
+  drawTimeline();
+  if (!canSpeak) {
+    document.querySelectorAll(".w-speak").forEach((b) => (b.hidden = true));
+    $("w-audio-note").textContent = "Ta przeglądarka nie ma lektora. Odsłuchiwanie działa w Chrome, Safari i Edge (na telefonie i komputerze).";
+    $("w-audio-note").hidden = false;
+  } else if (!voice) {
+    setTimeout(() => { if (!voice) { $("w-audio-note").textContent = "Nie znaleziono polskiego głosu w tym urządzeniu. Lektor może czytać z obcym akcentem. Na telefonie można doinstalować polski głos w ustawieniach (Zamiana tekstu na mowę)."; $("w-audio-note").hidden = false; } }, 1500);
+  }
+  $("w-tl-play").addEventListener("click", () => playAll());
+  $("w-tl-stop").addEventListener("click", stop);
+  $("w-tl-learn").addEventListener("click", () => setLearn(!learn));
+  $("w-tl-next").addEventListener("click", revealNext);
+  document.querySelectorAll(".w-tl-from").forEach((b) => b.addEventListener("click", () => playAll(Number(b.dataset.s))));
+  $("w-say-q").addEventListener("click", () => { if (window.WigCurrent) speak(questionParts(window.WigCurrent)); });
+  $("w-say-fb").addEventListener("click", () => { const t = $("w-feedback").innerText.trim(); if (t) say(t); });
+  $("w-say-stop").addEventListener("click", stop);
+  $("w-fc-say").addEventListener("click", () => {
+    const front = $("w-fc-front").textContent, back = $("w-fc-back");
+    say(back.hidden ? front : front + ". " + back.textContent);
+  });
+  $("w-say-summary").addEventListener("click", () => {
+    const lis = [...document.querySelectorAll("#w-summary-list li")];
+    speak(lis.map((li) => ({ text: li.textContent, el: li, pause: 600 })));
+  });
+  const rs = $("w-rate");
+  rs.value = String(rate);
+  rs.addEventListener("change", () => { rate = Number(rs.value); try { localStorage.setItem("lucja-wig-rate", String(rate)); } catch (e) {} });
+  try { $("w-auto").checked = localStorage.getItem("lucja-wig-auto") === "1"; } catch (e) {}
+  $("w-auto").addEventListener("change", () => { try { localStorage.setItem("lucja-wig-auto", $("w-auto").checked ? "1" : "0"); } catch (e) {} });
+  document.addEventListener("tabchange", (e) => { if (e.detail !== "wig") stop(); });
+})();
 </script>
 <script id="bio-ui">
 (function () {
