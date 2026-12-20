@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Trening dla klasy 7: jednostki miary, własności pierwiastkowania biologia – układ pokarmowy i lektura „Opowieść wigilijna”. Ściągawki, ćwiczenia i sprawdziany.">
-  <title>Trening dla klasy 7 — matematyka, biologia, lektura</title>
+  <title>Trening dla klasy 7 — matematyka, fizyka, biologia, lektura</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E📏%3C/text%3E%3C/svg%3E">
   <style>
 :root {
@@ -564,6 +564,35 @@ body.wexam .w-lock { pointer-events: none; opacity: 0.45; }
 #w-mic.rec { background: var(--bad-bg); border-color: var(--bad); }
 body.wexam #w-tl { display: none !important; }
 #w-tl-hint[hidden], #w-audio-note[hidden], #w-tl-next[hidden] { display: none !important; }
+
+/* ---------- fizyka ---------- */
+body.tab-fiz .sticky-bar, body.tab-fiz #unit-badges { display: none !important; }
+body.tab-fiz { padding-top: 0 !important; }
+body.fexam .tabs { pointer-events: none; opacity: 0.45; }
+.f-learn-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.f-learn-list { display: grid; gap: 10px; }
+.f-learn { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.f-learn.speaking { background: var(--tip-bg); }
+.f-learn-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; color: var(--navy); font-size: 1.05rem; }
+.f-learn-head .pg { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+.f-num { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; flex: none; }
+.f-learn-body { line-height: 1.75; }
+.f-learn-act { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.f-learn-act .btn { min-height: 40px; padding: 6px 12px; }
+#f-progress { display: none; font-weight: 700; color: var(--navy); }
+#f-btn-stop { display: none; }
+body.fexam #f-progress { display: inline; }
+body.fexam #f-btn-stop { display: inline-flex; }
+body.fexam #f-learn, body.fexam #f-btn-reset, body.fexam #f-btn-next, body.fexam #f-score, body.fexam .f-note, body.fexam #f-lesson-stats { display: none !important; }
+body.fexam .f-lock { pointer-events: none; opacity: 0.45; }
+.f-count-btn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.f-audio-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.f-audio-bar .btn { min-height: 40px; padding: 6px 12px; }
+#f-audio-note[hidden] { display: none !important; }
+@media (max-width: 860px) {
+  #f-quiz .mode-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  #f-quiz .mode-seg button { padding: 8px 6px; }
+}
   </style>
 </head>
 <body>
@@ -594,6 +623,7 @@ body.wexam #w-tl { display: none !important; }
     <button type="button" role="tab" id="tabbtn-roots" aria-selected="false">√ Własności pierwiastkowania</button>
     <button type="button" role="tab" id="tabbtn-bio" aria-selected="false">🧬 Biologia: układ pokarmowy</button>
     <button type="button" role="tab" id="tabbtn-wig" aria-selected="false">📖 Lektura: Opowieść wigilijna</button>
+    <button type="button" role="tab" id="tabbtn-fiz" aria-selected="false">⚙️ Fizyka: pomiary i siły</button>
   </nav>
 
   <div id="tab-units">
@@ -1326,6 +1356,154 @@ body.wexam #w-tl { display: none !important; }
       <div id="w-feedback" class="fb" role="status"></div>
     </div>
     <p class="lead w-note" style="margin:12px 0 0;font-size:0.92rem;">W ćwiczeniach są też pytania otwarte, takie jak na sprawdzianie: napisz albo powiedz odpowiedź, potem odkryj klucz i zaznacz, co udało Ci się zawrzeć. Błędne odpowiedzi trafiają do „Powtórki błędów”. Nazwy duchów różnią się trochę w zależności od tłumaczenia, ale kolejność duchów jest zawsze ta sama.</p>
+  </section>
+</div>
+
+<div id="tab-fiz" hidden>
+  <section class="card" id="f-learn">
+    <h2>Fizyka – szybka nauka przed kartkówką</h2>
+    <p class="lead">„Zaczynamy uczyć się fizyki”, s. 11–33. <b>Plan na wieczór (ok. 40 min):</b> przy każdym temacie najpierw <b>posłuchaj</b> albo przeczytaj zasady, potem kliknij <b>„Ćwicz ten temat”</b> i rób zadania, aż 4–5 z rzędu wyjdą dobrze. Na koniec napisz <b>kartkówkę próbną</b>. <b>Rano:</b> odsłuchaj wszystko jeszcze raz i zrób „Powtórkę błędów”.</p>
+    <div class="f-learn-top">
+      <button type="button" class="btn btn-primary f-speak" id="f-say-all">🔊 Odsłuchaj wszystkie zasady</button>
+      <button type="button" class="btn btn-ghost f-speak" id="f-say-stop2">⏹ Stop</button>
+      <label class="w-rate f-speak">Tempo <select id="f-rate"><option value="0.8">wolno</option><option value="0.95">normalnie</option><option value="1.1">szybko</option></select></label>
+    </div>
+    <p class="r-warn on" id="f-audio-note" hidden></p>
+    <div class="f-learn-list">
+      <div class="f-learn" data-l="1">
+        <div class="f-learn-head"><span class="f-num">1</span><b id="f-lt1"></b><span class="pg" id="f-lp1"></span></div>
+        <div class="f-learn-body" id="f-lb1"></div>
+        <div class="f-learn-act">
+          <button type="button" class="btn btn-ghost f-speak f-say-lesson" data-l="1">🔊 Posłuchaj</button>
+          <button type="button" class="btn btn-primary f-go" data-l="1">✏️ Ćwicz ten temat</button>
+        </div>
+      </div>
+      <div class="f-learn" data-l="2">
+        <div class="f-learn-head"><span class="f-num">2</span><b id="f-lt2"></b><span class="pg" id="f-lp2"></span></div>
+        <div class="f-learn-body" id="f-lb2"></div>
+        <div class="f-learn-act">
+          <button type="button" class="btn btn-ghost f-speak f-say-lesson" data-l="2">🔊 Posłuchaj</button>
+          <button type="button" class="btn btn-primary f-go" data-l="2">✏️ Ćwicz ten temat</button>
+        </div>
+      </div>
+      <div class="f-learn" data-l="3">
+        <div class="f-learn-head"><span class="f-num">3</span><b id="f-lt3"></b><span class="pg" id="f-lp3"></span></div>
+        <div class="f-learn-body" id="f-lb3"></div>
+        <div class="f-learn-act">
+          <button type="button" class="btn btn-ghost f-speak f-say-lesson" data-l="3">🔊 Posłuchaj</button>
+          <button type="button" class="btn btn-primary f-go" data-l="3">✏️ Ćwicz ten temat</button>
+        </div>
+      </div>
+      <div class="f-learn" data-l="4">
+        <div class="f-learn-head"><span class="f-num">4</span><b id="f-lt4"></b><span class="pg" id="f-lp4"></span></div>
+        <div class="f-learn-body" id="f-lb4"></div>
+        <div class="f-learn-act">
+          <button type="button" class="btn btn-ghost f-speak f-say-lesson" data-l="4">🔊 Posłuchaj</button>
+          <button type="button" class="btn btn-primary f-go" data-l="4">✏️ Ćwicz ten temat</button>
+        </div>
+      </div>
+      <div class="f-learn" data-l="5">
+        <div class="f-learn-head"><span class="f-num">5</span><b id="f-lt5"></b><span class="pg" id="f-lp5"></span></div>
+        <div class="f-learn-body" id="f-lb5"></div>
+        <div class="f-learn-act">
+          <button type="button" class="btn btn-ghost f-speak f-say-lesson" data-l="5">🔊 Posłuchaj</button>
+          <button type="button" class="btn btn-primary f-go" data-l="5">✏️ Ćwicz ten temat</button>
+        </div>
+      </div>
+      <div class="f-learn" data-l="6">
+        <div class="f-learn-head"><span class="f-num">6</span><b id="f-lt6"></b><span class="pg" id="f-lp6"></span></div>
+        <div class="f-learn-body" id="f-lb6"></div>
+        <div class="f-learn-act">
+          <button type="button" class="btn btn-ghost f-speak f-say-lesson" data-l="6">🔊 Posłuchaj</button>
+          <button type="button" class="btn btn-primary f-go" data-l="6">✏️ Ćwicz ten temat</button>
+        </div>
+      </div>
+      <div class="f-learn" data-l="7">
+        <div class="f-learn-head"><span class="f-num">7</span><b id="f-lt7"></b><span class="pg" id="f-lp7"></span></div>
+        <div class="f-learn-body" id="f-lb7"></div>
+        <div class="f-learn-act">
+          <button type="button" class="btn btn-ghost f-speak f-say-lesson" data-l="7">🔊 Posłuchaj</button>
+          <button type="button" class="btn btn-primary f-go" data-l="7">✏️ Ćwicz ten temat</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="f-quiz">
+    <div class="quiz-head">
+      <h2>Zadania z fizyki</h2>
+      <div class="scoreline" id="f-score">Wynik: 0/0</div>
+      <div id="f-progress"></div>
+    </div>
+    <div class="seg mode-seg f-lock" role="group" aria-label="Tryb">
+      <button type="button" id="f-mode-practice" aria-pressed="true">Ćwiczenia</button>
+      <button type="button" id="f-mode-review" aria-pressed="false">Powtórka błędów <span id="f-wrong-count"></span></button>
+      <button type="button" id="f-mode-cards" aria-pressed="false">Fiszki</button>
+      <button type="button" id="f-mode-exam" aria-pressed="false">Kartkówka</button>
+    </div>
+    <div class="filters f-lock">
+      <label class="chip"><input type="checkbox" id="f-l1" checked> 1. Jednostki</label>
+      <label class="chip"><input type="checkbox" id="f-l2" checked> 2. Pomiar i SI</label>
+      <label class="chip"><input type="checkbox" id="f-l3" checked> 3. Średnia, cyfry znaczące</label>
+      <label class="chip"><input type="checkbox" id="f-l4" checked> 4. Siła</label>
+      <label class="chip"><input type="checkbox" id="f-l5" checked> 5. Wypadkowa</label>
+      <label class="chip"><input type="checkbox" id="f-l6"> 6. Równoległobok (*)</label>
+      <label class="chip"><input type="checkbox" id="f-l7" checked> 7. Bezwładność</label>
+    </div>
+    <div class="f-audio-bar">
+      <button type="button" class="btn btn-ghost f-speak" id="f-say-q">🔊 Przeczytaj pytanie</button>
+      <button type="button" class="btn btn-ghost f-speak" id="f-say-fb">🔊 Przeczytaj wyjaśnienie</button>
+      <button type="button" class="btn btn-quiet f-speak" id="f-say-stop">⏹</button>
+      <label class="chip f-speak"><input type="checkbox" id="f-auto"> Czytaj automatycznie</label>
+    </div>
+    <div id="f-lesson-stats" class="b-lstats"></div>
+    <div id="f-warn" class="r-warn"></div>
+
+    <div id="f-exam-setup" class="r-panel">
+      <div class="box">
+        <h3>Kartkówka próbna</h3>
+        <p>Pytania biorą się z tematów zaznaczonych wyżej (temat 6 z gwiazdką jest dodatkowy – domyślnie wyłączony). W trakcie nie ma podpowiedzi. Wynik, ocena i rozwiązania na końcu.</p>
+        <div class="row">
+          <span>Liczba pytań:</span>
+          <button type="button" class="btn btn-ghost f-count-btn" data-n="10" aria-pressed="false">10</button>
+          <button type="button" class="btn btn-ghost f-count-btn" data-n="15" aria-pressed="true">15</button>
+          <button type="button" class="btn btn-ghost f-count-btn" data-n="25" aria-pressed="false">25</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="f-btn-exam-start">Zaczynam sprawdzian</button>
+        <ol id="f-exam-history" class="exam-history" reversed></ol>
+      </div>
+    </div>
+
+    <div id="f-exam-summary" class="r-panel"><div class="box" id="f-summary-box"></div></div>
+
+    <div id="f-cards" class="r-panel">
+      <div class="fcard" id="f-fcard">
+        <div class="qcat" id="f-fc-meta"></div>
+        <div class="fc-front" id="f-fc-front"></div>
+        <div class="fc-back" id="f-fc-back" hidden></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="f-fc-show">Pokaż odpowiedź</button>
+        <button type="button" class="btn btn-ok" id="f-fc-know" hidden>Umiem ✓</button>
+        <button type="button" class="btn btn-ghost" id="f-fc-again" hidden>Jeszcze nie</button>
+        <button type="button" class="btn btn-quiet f-speak" id="f-fc-say">🔊 Przeczytaj</button>
+      </div>
+      <p class="lead" id="f-fc-progress" style="margin-top:8px;"></p>
+    </div>
+
+    <div id="f-card" class="qcard">
+      <div class="qcat" id="f-q-cat"></div>
+      <p id="f-q-text" class="b-qtext"></p>
+      <div id="f-answer-area"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="f-btn-check">Sprawdź</button>
+        <button type="button" class="btn btn-ok" id="f-btn-next" hidden>Następne</button>
+        <button type="button" class="btn btn-quiet" id="f-btn-reset">Wyczyść wyniki</button>
+        <button type="button" class="btn btn-quiet" id="f-btn-stop">Przerwij sprawdzian</button>
+      </div>
+      <div id="f-feedback" class="fb" role="status"></div>
+    </div>
+    <p class="lead f-note" style="margin:12px 0 0;font-size:0.92rem;">Zadania obliczeniowe mają za każdym razem inne liczby, więc można ćwiczyć do skutku. Pod każdym wyjaśnieniem jest numer strony w podręczniku. Błędy trafiają do „Powtórki błędów”.</p>
   </section>
 </div>
 
@@ -3202,7 +3380,7 @@ body.wexam #w-tl { display: none !important; }
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter") return;
-    if (document.body.classList.contains("tab-roots") || document.body.classList.contains("tab-bio") || document.body.classList.contains("tab-wig")) return;
+    if (document.body.classList.contains("tab-roots") || document.body.classList.contains("tab-bio") || document.body.classList.contains("tab-wig") || document.body.classList.contains("tab-fiz")) return;
     const t = e.target;
     if (t && (t.id === "conv-value" || t.id === "conv-from" || t.id === "conv-to")) return;
     if (!current) return;
@@ -3966,18 +4144,19 @@ body.wexam #w-tl { display: none !important; }
 
   /* ---------- zakładki ---------- */
   const TAB_KEY = "lucja-tab-v1";
-  const TAB_HASH = { units: "#jednostki", roots: "#pierwiastki", bio: "#biologia", wig: "#lektura" };
+  const TAB_HASH = { units: "#jednostki", roots: "#pierwiastki", bio: "#biologia", wig: "#lektura", fiz: "#fizyka" };
   function setTab(t, push) {
     const b = document.body.classList;
-    if (b.contains("exam") || b.contains("rexam") || b.contains("bexam") || b.contains("wexam")) return;
+    if (b.contains("exam") || b.contains("rexam") || b.contains("bexam") || b.contains("wexam") || b.contains("fexam")) return;
     if (!TAB_HASH[t]) t = "units";
-    ["units", "roots", "bio", "wig"].forEach((x) => {
+    ["units", "roots", "bio", "wig", "fiz"].forEach((x) => {
       $("tab-" + x).hidden = x !== t;
       $("tabbtn-" + x).setAttribute("aria-selected", x === t ? "true" : "false");
     });
     b.toggle("tab-roots", t === "roots");
     b.toggle("tab-bio", t === "bio");
     b.toggle("tab-wig", t === "wig");
+    b.toggle("tab-fiz", t === "fiz");
     try { localStorage.setItem(TAB_KEY, t); } catch (e) {}
     if (push) history.replaceState(null, "", TAB_HASH[t]);
     if (t === "roots" && mode === "practice" && !current) newQuestion();
@@ -4275,6 +4454,7 @@ body.wexam #w-tl { display: none !important; }
   $("tabbtn-roots").addEventListener("click", () => setTab("roots", true));
   $("tabbtn-bio").addEventListener("click", () => setTab("bio", true));
   $("tabbtn-wig").addEventListener("click", () => setTab("wig", true));
+  $("tabbtn-fiz").addEventListener("click", () => setTab("fiz", true));
   $("r-btn-check").addEventListener("click", submit);
   $("r-btn-next").addEventListener("click", newQuestion);
   $("r-btn-tip").addEventListener("click", showTip);
@@ -4314,6 +4494,7 @@ body.wexam #w-tl { display: none !important; }
     if (/pierwiast/i.test(location.hash)) setTab("roots", false);
     else if (/biolog/i.test(location.hash)) setTab("bio", false);
     else if (/lektur|wigil/i.test(location.hash)) setTab("wig", false);
+    else if (/fizyk/i.test(location.hash)) setTab("fiz", false);
     else if (/jednost/i.test(location.hash)) setTab("units", false);
   });
   renderScore();
@@ -4321,6 +4502,7 @@ body.wexam #w-tl { display: none !important; }
   if (/pierwiast/i.test(location.hash)) start = "roots";
   else if (/biolog/i.test(location.hash)) start = "bio";
   else if (/lektur|wigil/i.test(location.hash)) start = "wig";
+  else if (/fizyk/i.test(location.hash)) start = "fiz";
   else if (/jednost/i.test(location.hash)) start = "units";
   else { try { start = localStorage.getItem(TAB_KEY) || "units"; } catch (e) {} }
   newQuestion();
@@ -5858,6 +6040,935 @@ body.wexam #w-tl { display: none !important; }
   try { $("w-auto").checked = localStorage.getItem("lucja-wig-auto") === "1"; } catch (e) {}
   $("w-auto").addEventListener("change", () => { try { localStorage.setItem("lucja-wig-auto", $("w-auto").checked ? "1" : "0"); } catch (e) {} });
   document.addEventListener("tabchange", (e) => { if (e.detail !== "wig") stop(); });
+})();
+</script>
+<script id="fiz-data">
+/* Fizyka 7 (Nowa Era, „Spotkania z fizyką”), dział „Zaczynamy uczyć się fizyki”, s. 11–33.
+   l = temat: 1 Jednostki, 2 Niepewność i SI, 3 Średnia, cyfry znaczące, szacowanie,
+   4 Siła, 5 Siła wypadkowa, 6 Równoległobok i składowe (temat dodatkowy *), 7 Bezwładność i I zasada dynamiki. */
+(function (root) {
+  "use strict";
+  const LESSONS = {
+    1: "Jednostki długości i czasu",
+    2: "Pomiar, układ SI, niepewność",
+    3: "Średnia, cyfry znaczące, szacowanie",
+    4: "Siła – wielkość wektorowa",
+    5: "Siła wypadkowa",
+    6: "Równoległobok i składowe (*)",
+    7: "Bezwładność i I zasada dynamiki",
+  };
+
+  const Q = [
+    /* ---------- 1. jednostki ---------- */
+    { id: "1-01", l: 1, p: 12, t: "single", q: "Podstawową jednostką długości jest:", o: ["metr (m)", "centymetr (cm)", "kilometr (km)", "cal"], ex: "Metr (m) to podstawowa jednostka długości w układzie SI." },
+    { id: "1-02", l: 1, p: 13, t: "single", q: "Podstawową jednostką czasu jest:", o: ["sekunda (s)", "minuta (min)", "godzina (h)", "milisekunda (ms)"], ex: "Sekunda (s) to podstawowa jednostka czasu." },
+    { id: "1-03", l: 1, p: 11, t: "single", q: "Pomiar długości polega na:", o: ["porównaniu, ile razy dłuższy (lub krótszy) jest odcinek od odcinka przyjętego za jednostkę", "zważeniu przedmiotu", "obliczeniu średniej z kilku liczb", "zgadnięciu długości na oko"], ex: "Mierzyć to porównywać z jednostką, np. „ołówek ma 7 szerokości kciuka”." },
+    { id: "1-04", l: 1, p: 11, t: "single", q: "Główna wada „linijki z szerokości kciuka” to:", o: ["każdy ma inną szerokość kciuka, więc wyniki się różnią", "jest za ciężka", "nie da się nią mierzyć ławki", "ma za mało kresek"], ex: "Dlatego wprowadzono jednostki wspólne dla wszystkich, np. cal według wzorcowej linijki w ratuszu, a dziś metr." },
+    { id: "1-05", l: 1, p: 12, t: "single", q: "1 mikrometr (1 µm) to:", o: ["jedna milionowa metra (1/1 000 000 m)", "jedna tysięczna metra", "jedna setna metra", "tysiąc metrów"], ex: "1 µm = 1/1 000 000 m = 1/1000 mm. Takie rozmiary ma np. bakteria." },
+    { id: "1-06", l: 1, p: 12, t: "single", q: "1 mm to:", o: ["1000 µm", "100 µm", "10 µm", "1 000 000 µm"], ex: "1 mm = 1000 µm." },
+    { id: "1-07", l: 1, p: 13, t: "single", q: "1 milisekunda (1 ms) to:", o: ["1/1000 s", "1/100 s", "1/60 s", "1000 s"], ex: "Przedrostek „mili” znaczy jedną tysięczną – jak 1 mm = 1/1000 m." },
+    { id: "1-08", l: 1, p: 13, t: "single", q: "1 godzina to:", o: ["3600 s", "60 s", "360 s", "6000 s"], ex: "1 h = 60 min = 60 · 60 s = 3600 s." },
+    { id: "1-09", l: 1, p: 12, t: "single", q: "Odległość ze Szczecina do Rzeszowa (765 000 m) najwygodniej wyrazić w:", o: ["kilometrach (765 km)", "milimetrach", "centymetrach", "mikrometrach"], ex: "Duże odległości podajemy w km, małe (nóżka mrówki 0,002 m = 2 mm) w mm." },
+    { id: "1-10", l: 1, p: 33, t: "single", q: "W której odpowiedzi czasy uporządkowano od najkrótszego do najdłuższego?", o: ["1 min; 80 000 ms; 100 s; ½ h", "10 ms; 5 s; 100 s; 1 min", "0,5 s; 300 ms; 2 min; 1 doba", "3000 s; 5000 s; 1 h; 70 min"], ex: "To zadanie 3 z testu 3 na s. 33. 1 min = 60 s, 80 000 ms = 80 s, 100 s, ½ h = 1800 s. Rośnie po kolei." },
+    { id: "1-11", l: 1, p: 32, t: "single", q: "Jednostkami masy są:", o: ["tona, kilogram, gram", "gram, kilogram, niuton", "metr, kilogram, sekunda", "niuton, metr, sekunda"], ex: "To zadanie 1 z testu 1 na s. 32. Niuton (N) to jednostka siły, metr – długości, sekunda – czasu." },
+    { id: "1-12", l: 1, p: 32, t: "single", q: "Który przyrząd NIE służy do pomiaru czasu?", o: ["suwmiarka", "zegarek", "klepsydra", "stoper"], ex: "Suwmiarką mierzy się długość, z dokładnością do 0,1 mm." },
+    { id: "1-13", l: 1, p: 12, t: "tf", q: "Mila angielska i mila polska miały taką samą długość.", a: false, ex: "Fałsz. Mila angielska to około 1,6 km, a mila polska ponad 8 km. Dlatego potrzebne były wspólne jednostki." },
+
+    /* ---------- 2. pomiar, SI, niepewność ---------- */
+    { id: "2-01", l: 2, p: 14, t: "single", q: "Skrót SI oznacza:", o: ["Międzynarodowy Układ Jednostek Miar", "System Informacyjny", "Siłę i Inercję", "Skalę Instrumentu"], ex: "SI pochodzi od francuskiego Système International d'Unités." },
+    { id: "2-02", l: 2, p: 14, t: "multi", q: "Zaznacz podstawowe jednostki układu SI wymienione w podręczniku.", o: [["metr", true], ["sekunda", true], ["kilogram", true], ["kwintal", false], ["karat", false]], ex: "Kwintal (masa zboża) i karat (kamienie szlachetne) to jednostki spoza układu SI." },
+    { id: "2-03", l: 2, p: 14, t: "tf", q: "Żaden pomiar nie jest idealnie dokładny.", a: true, ex: "Tak – zawsze jest jakaś niepewność pomiaru." },
+    { id: "2-04", l: 2, p: 14, t: "single", q: "Niepewność pomiaru przyrządem jest równa:", o: ["najmniejszej działce na skali tego przyrządu", "największej liczbie na skali", "połowie wyniku", "zawsze 1 cm"], ex: "Linijka z podziałką co 1 mm mierzy z niepewnością 1 mm." },
+    { id: "2-05", l: 2, p: 14, t: "single", q: "Zapis 25 mm ± 1 mm oznacza, że długość gwoździa wynosi:", o: ["od 24 mm do 26 mm", "dokładnie 25 mm", "od 25 mm do 26 mm", "od 23 mm do 27 mm"], ex: "± 1 mm oznacza, że wynik może być o 1 mm mniejszy lub większy." },
+    { id: "2-06", l: 2, p: 33, t: "single", q: "Na pudełku ciasteczek napisano 400 g ± 15 g. Masa ciasteczek może być równa:", o: ["np. 385 g, 400 g, 403 g", "np. 400 g, 415 g, 430 g", "tylko 385 g lub 415 g", "tylko 415 g"], ex: "To zadanie 2 z testu 3 na s. 33. Dozwolony zakres to 385–415 g, a 430 g wychodzi poza niego." },
+    { id: "2-07", l: 2, p: 14, t: "single", q: "Suwmiarka pozwala mierzyć z dokładnością do:", o: ["0,1 mm", "1 cm", "1 m", "0,01 s"], ex: "Linijka mierzy co 1 mm, a suwmiarka co 0,1 mm." },
+    { id: "2-08", l: 2, p: 14, t: "multi", q: "Zaznacz przyczyny niedokładności pomiaru.", o: [["ograniczona dokładność przyrządu", true], ["krzywo przyłożona linijka", true], ["czas wciskania przycisku stopera", true], ["zapisanie wyniku w tabeli", false]], ex: "Poza dokładnością przyrządu liczy się też to, jak mierzymy." },
+    { id: "2-09", l: 2, p: 15, t: "single", q: "Stoper w zegarku pokazuje czas z dokładnością do 0,01 s. Czy zmierzymy nim czas biegu z dokładnością do 0,01 s?", o: ["Nie – wciskanie przycisku przez człowieka trwa dłużej niż 0,01 s", "Tak, zawsze", "Tak, jeśli zegarek jest drogi", "Nie, bo stoper mierzy tylko minuty"], ex: "Czas reakcji ręki to dziesiąte części sekundy, więc to on ogranicza dokładność." },
+    { id: "2-10", l: 2, p: 14, t: "single", q: "Do pomiaru grubości włosa linijka:", o: ["nie wystarczy – potrzebny dokładniejszy przyrząd", "wystarczy w zupełności", "jest najlepsza", "działa tylko z lupą i daje dokładność 0,001 mm"], ex: "Linijka mierzy co 1 mm, a włos jest dużo cieńszy." },
+
+    /* ---------- 3. średnia, cyfry znaczące, szacowanie ---------- */
+    { id: "3-01", l: 3, p: 17, t: "single", q: "Jak zwiększyć dokładność pomiaru?", o: ["Powtórzyć pomiar kilka razy i obliczyć średnią", "Zmierzyć tylko raz, ale szybko", "Zawsze zaokrąglać w górę", "Zapisać wynik bez jednostki"], ex: "Wielokrotny pomiar i średnia to podstawowa metoda zmniejszania niedokładności." },
+    { id: "3-02", l: 3, p: 17, t: "single", q: "Cyfry znaczące to:", o: ["wszystkie cyfry liczby z wyjątkiem zer na początku i na końcu", "tylko cyfry przed przecinkiem", "tylko cyfry po przecinku", "wszystkie cyfry razem z zerami"], ex: "W 0,0203 t cyframi znaczącymi są 2, 0, 3." },
+    { id: "3-03", l: 3, p: 17, t: "single", q: "Wyniki pomiarów zaokrąglamy zazwyczaj do:", o: ["dwóch cyfr znaczących", "pięciu miejsc po przecinku", "pełnych tysięcy", "jednego miejsca po przecinku, zawsze"], ex: "Gdy dane są bardzo mało dokładne, zaokrąglamy do jednej cyfry znaczącej." },
+    { id: "3-04", l: 3, p: 17, t: "single", q: "Dlaczego nie podajemy długości ołówka jako 21,7142857 cm?", o: ["Bo oznaczałoby to dokładność do rozmiarów atomu – nie zmierzyliśmy tak dokładnie", "Bo to za mało cyfr", "Bo ołówki mają zawsze pełne centymetry", "Bo trzeba podawać w metrach"], ex: "Wyniki podajemy tylko z taką dokładnością, na jaką pozwalają dane." },
+    { id: "3-05", l: 3, p: 17, t: "single", q: "Po co szacujemy wynik przed pomiarem?", o: ["Żeby uniknąć poważnych pomyłek", "Żeby nie trzeba było mierzyć", "Żeby wynik był dokładniejszy niż przyrząd", "Żeby zaokrąglić do trzech cyfr"], ex: "Sala lekcyjna może mieć 6 albo 8 m, ale na pewno nie 80 cm ani 80 m." },
+    { id: "3-06", l: 3, p: 32, t: "single", q: "Długość sali lekcyjnej może wynosić:", o: ["0,008 km", "800 m", "8000 cm", "0,08 km"], ex: "To zadanie 3 z testu 2 na s. 32. 0,008 km = 8 m. Pozostałe odpowiedzi to 800 m, 80 m i 80 m." },
+    { id: "3-07", l: 3, p: 19, t: "single", q: "Które jest dokładniejsze do ustalenia średniej długości zapałki?", o: ["zmierzyć 10 zapałek ułożonych po kolei i podzielić przez 10", "zmierzyć jedną zapałkę", "oba sposoby są tak samo dokładne", "zgadnąć"], ex: "Niepewność 1 mm rozkłada się na 10 zapałek, więc na jedną wypada 0,1 mm." },
+    { id: "3-08", l: 3, p: 19, t: "single", q: "Jak zmierzyć linijką grubość kartki papieru?", o: ["Zmierzyć grubość wielu kartek (np. 100) i podzielić przez ich liczbę", "Przyłożyć linijkę do jednej kartki", "Zważyć kartkę", "Nie da się"], ex: "To ten sam pomysł co z zapałkami." },
+    { id: "3-09", l: 3, p: 33, t: "single", q: "Jacek zmierzył czas spadania torebki: 6 s, 5 s, 5 s. Jako wynik z dokładnością do dwóch cyfr znaczących powinien podać:", o: ["5,3 s", "5 s", "5,33 s", "5,333333 s"], ex: "To zadanie 1 z testu 3 na s. 33. Średnia (6+5+5)/3 = 5,333…, a w zaokrągleniu do dwóch cyfr znaczących 5,3 s." },
+    { id: "3-10", l: 3, p: 18, t: "tf", q: "Wyniki pomiarów wygodnie notować w tabeli i trzeba pamiętać o jednostkach.", a: true, ex: "Tak, tak radzi podsumowanie na s. 18." },
+    { id: "3-11", l: 3, p: 18, t: "single", q: "Sztabka „złota” ma objętość 12 cm³ i masę 50 g. 1 cm³ złota ma masę 19 g. Co z tego wynika?", o: ["Sztabka nie jest z pełnego złota – prawdziwa ważyłaby 12 · 19 g = 228 g", "Sztabka jest ze złota", "Złoto jest lżejsze niż myśleliśmy", "Waga jest zepsuta"], ex: "To przykład 2 ze s. 18: sztabka jest pusta w środku albo zrobiona z czegoś innego." },
+
+    /* ---------- 4. siła ---------- */
+    { id: "4-01", l: 4, p: 20, t: "single", q: "Siła to wielkość fizyczna opisująca:", o: ["działanie jednego ciała na drugie", "ilość substancji w ciele", "czas trwania ruchu", "długość przedmiotu"], ex: "Siłę oznaczamy literą F, od angielskiego słowa force." },
+    { id: "4-02", l: 4, p: 21, t: "single", q: "Jednostką siły jest:", o: ["niuton (N)", "kilogram (kg)", "metr (m)", "dżul (J)"], ex: "Gdy podnosisz tabliczkę czekolady (100 g), działasz na nią siłą około 1 N." },
+    { id: "4-03", l: 4, p: 20, t: "single", q: "Siłę mierzymy za pomocą:", o: ["siłomierza", "wagi", "suwmiarki", "stopera"], ex: "Im mocniej rozciągasz siłomierz, tym większe wskazanie." },
+    { id: "4-04", l: 4, p: 21, t: "multi", q: "Siła jest wielkością wektorową, czyli ma:", o: [["wartość", true], ["kierunek", true], ["zwrot", true], ["punkt przyłożenia", true], ["kolor", false]], ex: "Strzałka pokazuje wszystkie cztery cechy siły." },
+    { id: "4-05", l: 4, p: 21, t: "single", q: "Która wielkość NIE jest wektorowa?", o: ["masa", "siła", "siła wypadkowa", "siła oporu powietrza"], ex: "Pytanie „w którą stronę?” nie ma sensu dla masy, ale ma sens dla siły." },
+    { id: "4-06", l: 4, p: 21, t: "single", q: "Wektory o jednakowej wartości rysujemy jako strzałki:", o: ["jednakowej długości", "jednakowego koloru", "skierowane w tę samą stronę", "zawsze poziome"], ex: "Długość strzałki pokazuje wartość siły." },
+    { id: "4-07", l: 4, p: 21, t: "single", q: "Strzałki leżą na liniach równoległych i są skierowane w przeciwne strony. Te wektory mają:", o: ["ten sam kierunek, ale przeciwne zwroty", "różne kierunki i ten sam zwrot", "ten sam zwrot", "nie da się nic powiedzieć"], ex: "Kierunek to prosta, wzdłuż której działa siła. Zwrot to strona tej prostej, w którą siła działa." },
+    { id: "4-08", l: 4, p: 20, t: "multi", q: "Działanie jednego ciała na drugie może spowodować:", o: [["ruch ciała", true], ["zatrzymanie ciała", true], ["zmianę kształtu ciała", true], ["zmianę masy ciała", false]], ex: "Przykłady z książki: żeglarze ciągną łódkę, kobieta pcha wózek, dziewczyna rozciąga gumę." },
+    { id: "4-09", l: 4, p: 21, t: "tf", q: "Nad symbolem siły stawiamy strzałkę (F⃗), gdy chodzi o wektor. Gdy interesuje nas tylko wartość, piszemy F = 300 N bez strzałki.", a: true, ex: "Tak to wyjaśnia s. 21." },
+
+    /* ---------- 5. siła wypadkowa ---------- */
+    { id: "5-01", l: 5, p: 23, t: "single", q: "Siła wypadkowa to:", o: ["siła, która zastępuje kilka sił działających na ciało", "największa z działających sił", "siła tarcia", "siła, z jaką Ziemia przyciąga ciało"], ex: "Magda (100 N) i Franek (150 N) pchający razem działają jak jeden Franek z siłą 250 N." },
+    { id: "5-02", l: 5, p: 23, t: "single", q: "Gdy siły mają przeciwne zwroty, wypadkowa:", o: ["ma wartość równą różnicy sił i zwrot większej siły", "jest sumą sił", "zawsze wynosi 0 N", "ma zwrot mniejszej siły"], ex: "150 N − 100 N = 50 N w stronę większej siły." },
+    { id: "5-03", l: 5, p: 24, t: "single", q: "Siły się równoważą, gdy:", o: ["ich wypadkowa ma wartość 0 N", "są bardzo duże", "działają w tę samą stronę", "działają tylko na nieruchome ciała"], ex: "Np. dwóch chłopców pcha wózek z obu stron siłą 100 N." },
+    { id: "5-04", l: 5, p: 24, t: "single", q: "Chłopiec pcha szafę, ale szafa się nie porusza. Dlaczego?", o: ["Siła chłopca jest równoważona przez inne siły (tarcie)", "Chłopiec nie działa żadną siłą", "Szafa nie ma masy", "Siła chłopca jest ujemna"], ex: "Wypadkowa wynosi 0 N, więc szafa stoi." },
+
+    /* ---------- 6. równoległobok, składowe ---------- */
+    { id: "6-01", l: 6, p: 25, t: "single", q: "Jak znaleźć wypadkową dwóch sił o różnych kierunkach?", o: ["Narysować równoległobok o bokach-siłach; wypadkowa to jego przekątna", "Dodać wartości", "Odjąć wartości", "Wziąć większą siłę"], ex: "To reguła równoległoboku." },
+    { id: "6-02", l: 6, p: 25, t: "single", q: "Dwa holowniki ciągną statek, każdy siłą 50 kN, pod kątem. Wypadkowa wyniosła:", o: ["80 kN – mniej niż 100 kN, bo siły działają pod kątem", "100 kN", "50 kN", "0 kN"], ex: "Na rysunku wektor ma 3,2 cm, a 1 cm to 25 kN, więc 3,2 · 25 = 80 kN." },
+    { id: "6-03", l: 6, p: 27, t: "single", q: "Trzech robotników ciągnie linę, każdy siłą 400 N, a razem działają tylko siłą 1000 N. Jak to możliwe?", o: ["Ciągną w nieco różnych kierunkach, więc wypadkowa jest mniejsza niż 1200 N", "Jeden z nich odpoczywa", "Lina jest za krótka", "Siły się zawsze odejmują"], ex: "Wypadkowa sił o różnych kierunkach jest mniejsza niż suma ich wartości." },
+    { id: "6-04", l: 6, p: 26, t: "single", q: "„Rozłożyć siłę na składowe” znaczy:", o: ["przedstawić ją jako wypadkową dwóch sił działających wzdłuż wybranych kierunków", "podzielić jej wartość przez 2", "zmierzyć ją siłomierzem", "narysować ją dwa razy dłuższą"], ex: "Sanki ciągnięte pod kątem: składowa pozioma ciągnie je do przodu, a składowa pionowa unosi." },
+    { id: "6-05", l: 6, p: 26, t: "single", q: "Od czego zależy składowa pozioma siły, z jaką chłopiec ciągnie sanki?", o: ["od wartości siły i od jej kierunku (kąta)", "tylko od wartości siły", "tylko od masy sanek", "od koloru sanek"], ex: "Im bardziej poziomo ciągnie, tym większa składowa pozioma." },
+    { id: "6-06", l: 6, p: 26, t: "single", q: "Osoba dociska do podłogi środek napiętego sznura, który ciągną dwie osoby. Kto wygra?", o: ["Zwykle dociskający – wypadkowa sił ciągnących jest znacznie mniejsza niż każda z nich", "Zawsze ciągnący", "Nikt", "Ten, kto jest cięższy"], ex: "Sznur jest prawie prosty, więc siły ciągnących działają prawie przeciwnie i ich wypadkowa jest mała." },
+
+    /* ---------- 7. bezwładność, I zasada ---------- */
+    { id: "7-01", l: 7, p: 28, t: "single", q: "Pierwsza zasada dynamiki: gdy na ciało nie działa żadna siła albo siły się równoważą, to ciało:", o: ["nieruchome pozostaje nieruchome, a poruszające się porusza się dalej w tę samą stronę z tą samą prędkością", "zawsze się zatrzymuje", "zawsze przyspiesza", "porusza się po okręgu"], ex: "Zasady dynamiki nazywa się zasadami Newtona." },
+    { id: "7-02", l: 7, p: 32, t: "single", q: "Jeżeli na poruszające się ciało nie działa żadna siła, to ciało:", o: ["w ogóle się nie zatrzyma", "zatrzyma się po kilku metrach", "zatrzyma się po kilkudziesięciu metrach", "zatrzyma się, zależnie od prędkości"], ex: "To zadanie 5 z testu 1 na s. 32 i pierwsza zasada dynamiki." },
+    { id: "7-03", l: 7, p: 28, t: "single", q: "Bezwładność to:", o: ["„niechęć” ciała do zmiany prędkości i kierunku ruchu", "brak siły", "masa podzielona przez czas", "siła tarcia"], ex: "Ciała niechętnie zmieniają prędkość." },
+    { id: "7-04", l: 7, p: 29, t: "single", q: "Bezwładność ciała jest tym większa, im większa jest jego:", o: ["masa", "prędkość", "długość", "temperatura"], ex: "Trudniej rozpędzić wagon kolejowy niż wózek dziecięcy." },
+    { id: "7-05", l: 7, p: 32, t: "single", q: "Które ciało ma największą bezwładność?", o: ["wagon kolejowy", "długopis", "ołówek", "duża szafa"], ex: "To zadanie 2 z testu 2 na s. 32. Największą bezwładność ma ciało o największej masie." },
+    { id: "7-06", l: 7, p: 29, t: "single", q: "Popchnięty i puszczony ołówek zwalnia, ponieważ:", o: ["działają na niego siły oporów ruchu (tarcie)", "przestała działać siła popychająca", "traci masę", "kończy mu się bezwładność"], ex: "Ruch hamują siły oporu, a nie brak siły napędzającej." },
+    { id: "7-07", l: 7, p: 32, t: "single", q: "Samolot leci ze stałą prędkością. Siła ciągu wynosi 8 kN. Jaka siła oporu powietrza działa na samolot?", o: ["8 kN", "4 kN", "więcej niż 4 kN, ale mniej niż 8 kN", "więcej niż 8 kN"], ex: "To zadanie 4 z testu 1 na s. 32. Stała prędkość oznacza, że siły się równoważą." },
+    { id: "7-08", l: 7, p: 29, t: "single", q: "Do czego potrzebna jest siła?", o: ["Żeby ciało rozpędzić, zahamować lub zmienić kierunek jego ruchu", "Żeby ciało poruszało się ze stałą prędkością", "Żeby ciało stało", "Siła nie jest do niczego potrzebna"], ex: "Do utrzymania stałej prędkości siła nie jest potrzebna, jeśli nie ma oporów." },
+    { id: "7-09", l: 7, p: 30, t: "single", q: "Sondy kosmiczne lecą bez włączonych silników poza granice Układu Słonecznego, bo:", o: ["w przestrzeni prawie nie ma oporów ruchu, więc zgodnie z I zasadą dynamiki lecą dalej", "ciągnie je Słońce", "mają nieskończenie dużo paliwa", "popycha je wiatr"], ex: "Nic ich nie hamuje, więc poruszają się dalej." },
+    { id: "7-10", l: 7, p: 30, t: "single", q: "Taran rozbija bramę dzięki:", o: ["bezwładności – ciężka belka rozpędzona trudno się zatrzymuje", "sile oporu powietrza", "temu, że jest lekki", "magnetyzmowi"], ex: "Duża masa oznacza dużą bezwładność." },
+    { id: "7-11", l: 7, p: 29, t: "single", q: "Samochód jedzie ze stałą prędkością, ponieważ:", o: ["siła napędzająca równoważy opory ruchu", "nie działa na niego żadna siła", "siła napędzająca jest dużo większa niż opory", "kierowca nie naciska gazu"], ex: "W praktyce zawsze działają jakieś siły, ale mogą się równoważyć." },
+    { id: "7-12", l: 7, p: 28, t: "single", q: "Zasady dynamiki sformułował:", o: ["Izaak Newton", "Galileusz", "Albert Einstein", "Mikołaj Kopernik"], ex: "Na cześć Newtona nazwano jednostkę siły – niuton. Bezwładność zaobserwował wcześniej Galileusz." },
+    { id: "7-13", l: 7, p: 29, t: "tf", q: "Gdyby lód był idealnie gładki i nie było oporu powietrza, krążek hokejowy nigdy by się nie zatrzymał.", a: true, ex: "Tak, nic by go nie hamowało." },
+    { id: "7-14", l: 7, p: 30, t: "single", q: "Lokomotywa ciągnie wagon siłą 1 kN, a wagon jedzie ze stałą prędkością. Siła oporów ruchu wynosi:", o: ["1 kN", "0 kN", "2 kN", "0,5 kN"], ex: "Stała prędkość oznacza, że siły się równoważą." },
+  ];
+
+  /* ---------- generatory zadań ---------- */
+  const LEN = { km: 1000, m: 1, dm: 0.1, cm: 0.01, mm: 0.001, "µm": 0.000001 };
+  const LEN_W = { km: "kilometrach", m: "metrach", dm: "decymetrach", cm: "centymetrach", mm: "milimetrach", "µm": "mikrometrach" };
+  const TIME_W = { h: "godzinach", min: "minutach", s: "sekundach", ms: "milisekundach" };
+  const fmt = (x) => {
+    let s = String(Math.round(x * 1e9) / 1e9);
+    if (s.indexOf("e") !== -1) s = x.toFixed(9).replace(/0+$/, "");
+    const [i, d] = s.split(".");
+    const ii = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+    return d ? ii + "," + d : ii;
+  };
+  const pick = (rng, a) => a[Math.floor(rng() * a.length)];
+  const shuffle = (rng, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  function sigDigits(str) {
+    const d = str.replace(/[^\d]/g, "").replace(/^0+/, "").replace(/0+$/, "");
+    return d.length;
+  }
+  function round2(x, n) {
+    if (x === 0) return 0;
+    const e = Math.floor(Math.log10(Math.abs(x)));
+    const f = Math.pow(10, n - 1 - e);
+    return Math.round(x * f) / f;
+  }
+
+  const GEN = [
+    { id: "convLen", l: 1, w: 4, fn(rng) {
+      const pairs = [["km", "m"], ["m", "cm"], ["m", "mm"], ["dm", "mm"], ["cm", "mm"], ["cm", "m"], ["mm", "m"], ["mm", "cm"], ["m", "km"], ["mm", "µm"], ["cm", "dm"]];
+      const [a, b] = pick(rng, pairs);
+      const vals = { km: [2, 3.2, 0.27, 5.02, 1.5, 0.8], m: [5, 0.3, 20.07, 0.015, 2.7, 1.25, 750, 3400], dm: [7.08, 3, 12.5], cm: [25, 89.3, 347, 14, 0.065, 56, 1670], mm: [80, 1200, 56, 2.3, 450, 5], "µm": [] };
+      const v = pick(rng, vals[a]);
+      const ans = Math.round(v * LEN[a] / LEN[b] * 1e9) / 1e9;
+      const factor = LEN[a] / LEN[b];
+      const how = factor > 1 ? "mnożymy przez " + fmt(factor) : "dzielimy przez " + fmt(1 / factor);
+      return { key: "len:" + v + a + b, l: 1, p: 12, t: "num", q: "Wyraź " + fmt(v) + " " + a + " w " + LEN_W[b] + ".", unit: b, a: ans,
+        ex: "1 " + a + " = " + fmt(factor) + " " + b + ", więc " + how + ": " + fmt(v) + " " + a + " = " + fmt(ans) + " " + b + "." };
+    } },
+    { id: "convTime", l: 1, w: 3, fn(rng) {
+      const kinds = [
+        () => { const m = pick(rng, [2, 5, 15, 25, 40]); return ["Wyraź " + m + " min w sekundach.", m * 60, "s", m + " · 60 s = " + m * 60 + " s"]; },
+        () => { const m = pick(rng, [1, 2, 3]), s = pick(rng, [3, 15, 20, 45]); return ["Wyraź " + m + " min " + s + " s w sekundach.", m * 60 + s, "s", m + " · 60 s + " + s + " s = " + (m * 60 + s) + " s"]; },
+        () => { const h = pick(rng, [1, 2, 3]), s = pick(rng, [5, 30]); return ["Wyraź " + h + " h " + s + " s w sekundach.", h * 3600 + s, "s", h + " · 3600 s + " + s + " s = " + (h * 3600 + s) + " s"]; },
+        () => { const h = pick(rng, [3, 8, 20]), m = pick(rng, [0, 15, 20, 45]); return ["Wyraź " + h + " h" + (m ? " " + m + " min" : "") + " w minutach.", h * 60 + m, "min", h + " · 60 min" + (m ? " + " + m + " min" : "") + " = " + (h * 60 + m) + " min"]; },
+        () => { const s = pick(rng, [30, 90, 150, 6, 12]); return ["Wyraź " + s + " s w minutach.", s / 60, "min", s + " : 60 = " + fmt(s / 60) + " min"]; },
+        () => { const s = pick(rng, [2, 0.5, 1.5, 3]); return ["Wyraź " + fmt(s) + " s w milisekundach.", s * 1000, "ms", "1 s = 1000 ms, więc " + fmt(s) + " · 1000 = " + fmt(s * 1000) + " ms"]; },
+        () => { const a = pick(rng, [8, 7, 9]), h = pick(rng, [3, 4, 5, 6]), m = pick(rng, [0, 15, 30, 45]); const tot = h * 3600 + m * 60; return ["Janek był w szkole od " + a + ":00 do " + (a + h) + ":" + (m ? m : "00") + ". Ile sekund spędził w szkole?", tot, "s", h + " h " + m + " min = " + h + " · 3600 s + " + m + " · 60 s = " + fmt(tot) + " s"]; },
+      ];
+      const [q, a, unit, ex] = pick(rng, kinds)();
+      return { key: "time:" + q, l: 1, p: 13, t: "num", q, unit, a: Math.round(a * 1e9) / 1e9, ex: "1 h = 60 min = 3600 s, 1 min = 60 s. " + ex + "." };
+    } },
+    { id: "sig", l: 3, w: 2, fn(rng) {
+      const nums = ["45 000", "20 080", "0,0067", "0,0203", "20,3", "20 300", "1,25", "3 400", "7,08", "100,5", "0,0009", "12,24", "868", "698", "1,52"];
+      const n = pick(rng, nums);
+      const k = sigDigits(n);
+      const opts = shuffle(rng, [k, k + 1, k - 1 > 0 ? k - 1 : k + 2, k + 2 > 6 ? k + 3 : k + 2].filter((v, i, a) => a.indexOf(v) === i)).slice(0, 4);
+      while (opts.length < 4) opts.push(opts.length + 5);
+      if (opts.indexOf(k) === -1) opts[0] = k;
+      return { key: "sig:" + n, l: 3, p: 17, t: "single", q: "Ile cyfr znaczących ma liczba " + n + "?", opts: shuffle(rng, opts).map((v) => ({ text: String(v), ok: v === k })),
+        ex: "Nie liczymy zer na początku i na końcu liczby. Cyfry znaczące w " + n + " to: " + n.replace(/[^\d]/g, "").replace(/^0+/, "").replace(/0+$/, "").split("").join(", ") + " – razem " + k + "." };
+    } },
+    { id: "round", l: 3, w: 3, fn(rng) {
+      const items = [[2785.328, "kg"], [21.7142857, "cm"], [0.003972, "kg"], [25473.3, "m"], [12.24, "t"], [868, "cm"], [1.52, "t"], [698, "kg"], [5.333333, "s"], [3.166, "s"], [347, "cm"], ];
+      const [v, u] = pick(rng, items);
+      const r = round2(v, 2);
+      const r3 = round2(v, 3), r1 = round2(v, 1), tr = Math.trunc(v / Math.pow(10, Math.floor(Math.log10(v)) - 1)) * Math.pow(10, Math.floor(Math.log10(v)) - 1);
+      let wrongs = [r3, r1, tr, Math.round(v * 100) / 100].map((x) => Math.round(x * 1e9) / 1e9).filter((x, i, a) => x !== r && a.indexOf(x) === i);
+      wrongs = wrongs.slice(0, 3);
+      if (wrongs.length < 3) wrongs.push(r * 10);
+      return { key: "round:" + v, l: 3, p: 17, t: "single", q: "Zaokrąglij " + fmt(v) + " " + u + " z dokładnością do dwóch cyfr znaczących.", opts: shuffle(rng, [{ text: fmt(r) + " " + u, ok: true }].concat(wrongs.slice(0, 3).map((x) => ({ text: fmt(x) + " " + u, ok: false })))),
+        ex: "Bierzemy dwie pierwsze cyfry różne od zer początkowych i patrzymy na trzecią: jeśli jest 5 lub więcej, zaokrąglamy w górę. Resztę zastępujemy zerami (przed przecinkiem) albo odrzucamy (po przecinku). " + fmt(v) + " ≈ " + fmt(r) + " " + u + "." };
+    } },
+    { id: "avg", l: 3, w: 3, fn(rng) {
+      const sets = [[3, 3, 4, 3, 4, 2], [6, 5, 5], [5, 6, 6], [21.5, 21.8, 21.6], [12, 13, 13, 14], [2.4, 2.3, 1.8], [0.9, 1.0, 1.1], [50.3, 51, 50.8], [4, 5, 5, 6, 4]];
+      const s = pick(rng, sets);
+      const sum = s.reduce((a, b) => a + b, 0), mean = sum / s.length;
+      const r = round2(mean, 2);
+      const u = pick(rng, ["s", "cm"]);
+      return { key: "avg:" + s.join(","), l: 3, p: 19, t: "num", q: "Wyniki pomiarów: " + s.map(fmt).join(" " + u + ", ") + " " + u + ". Oblicz średnią i podaj ją z dokładnością do dwóch cyfr znaczących.", unit: u, a: r,
+        ex: "Średnia = (" + s.map(fmt).join(" + ") + ") : " + s.length + " = " + fmt(sum) + " : " + s.length + " = " + fmt(Math.round(mean * 10000) / 10000) + (Math.abs(mean - Math.round(mean * 10000) / 10000) > 1e-9 ? "…" : "") + " ≈ " + fmt(r) + " " + u + "." };
+    } },
+    { id: "uncert", l: 2, w: 2, fn(rng) {
+      const v = pick(rng, [25, 100, 400, 56, 120]), d = pick(rng, [1, 2, 5, 15]), u = pick(rng, ["mm", "g", "kg", "cm"]);
+      const inside = v - d + Math.max(1, Math.floor(d / 2)), outside = v + d + pick(rng, [1, 5, 10]);
+      return { key: "unc:" + v + d + u, l: 2, p: 14, t: "single", q: "Wynik zapisano jako " + v + " " + u + " ± " + d + " " + u + ". Która wartość mieści się w tym wyniku?", opts: shuffle(rng, [
+        { text: inside + " " + u, ok: true }, { text: outside + " " + u, ok: false }, { text: (v - d - pick(rng, [1, 3, 8])) + " " + u, ok: false }, { text: (v + 2 * d + 1) + " " + u, ok: false }]),
+        ex: "Wynik może mieć wartość od " + (v - d) + " " + u + " do " + (v + d) + " " + u + "." };
+    } },
+    { id: "resSame", l: 5, w: 3, fn(rng) {
+      const a = pick(rng, [50, 100, 120, 200, 250, 500]), b = pick(rng, [40, 80, 90, 150, 300, 800]);
+      const same = rng() < 0.45;
+      const dirA = pick(rng, ["w prawo", "w lewo"]), opp = dirA === "w prawo" ? "w lewo" : "w prawo";
+      let val, dir, ex;
+      if (same) { val = a + b; dir = dirA; ex = "Ten sam zwrot – dodajemy: " + a + " N + " + b + " N = " + val + " N " + dir + "."; }
+      else if (a === b) { val = 0; dir = ""; ex = "Równe siły o przeciwnych zwrotach się równoważą: wypadkowa 0 N."; }
+      else { val = Math.abs(a - b); dir = a > b ? dirA : opp; ex = "Przeciwne zwroty – odejmujemy: " + Math.max(a, b) + " N − " + Math.min(a, b) + " N = " + val + " N, zwrot większej siły (" + dir + ")."; }
+      const who = pick(rng, [["Paweł", "Gaweł", "pcha wózek"], ["Krzyś", "Staś", "ciągnie skrzynię"], ["Ola", "Tomek", "pcha wózek"], ["pierwszy pies", "drugi pies", "ciągnie sanie"]]);
+      const q = who[0][0].toUpperCase() + who[0].slice(1) + " " + who[2] + " " + dirA + " siłą " + a + " N, a " + who[1] + " – " + (same ? dirA : opp) + " siłą " + b + " N. Jaka jest siła wypadkowa?";
+      const right = val === 0 ? "0 N" : val + " N " + dir;
+      const cands = [same ? Math.abs(a - b) + " N " + dirA : (a + b) + " N " + dirA, val === 0 ? (a + b) + " N " + opp : val + " N " + (dir === "w prawo" ? "w lewo" : "w prawo"), same ? (a + b) + " N " + opp : (a + b) + " N " + opp, Math.abs(a - b) + " N " + opp, "0 N"].filter((x, i, arr) => x !== right && arr.indexOf(x) === i).slice(0, 3);
+      return { key: "res:" + a + b + same + dirA, l: 5, p: 23, t: "single", q, opts: shuffle(rng, [{ text: right, ok: true }].concat(cands.map((t) => ({ text: t, ok: false })))), ex };
+    } },
+    { id: "resThree", l: 5, w: 2, fn(rng) {
+      const v = pick(rng, [
+        () => { const a = pick(rng, [500, 300, 200]), b = pick(rng, [800, 400, 250]); return ["Dwa konie ciągną wóz w tę samą stronę siłami " + a + " N i " + b + " N. Z jaką siłą trzeci koń musiałby ciągnąć wóz w przeciwną stronę, żeby wóz się nie poruszał?", a + b, "Siły muszą się równoważyć: " + a + " N + " + b + " N = " + (a + b) + " N."]; },
+        () => { const a = pick(rng, [200, 150, 100]), b = pick(rng, [250, 300, 120]); return ["Dwóch uczniów ciągnie linę w lewo siłami " + a + " N i " + b + " N. Jaką siłą ciągnie ją w prawo trzeci uczeń, jeśli lina się nie porusza?", a + b, "Lina stoi, więc siły się równoważą: " + a + " N + " + b + " N = " + (a + b) + " N."]; },
+        () => { const a = pick(rng, [100, 120]), b = pick(rng, [80, 60]); const c = 20; return ["Marcin pcha wózek w prawo siłą " + a + " N, Ola siłą " + b + " N, Tomek siłą " + c + " N. Wózek stoi. Jaką siłą pcha wózek Magda, która pcha go w tę samą stronę co Ola (w lewo), jeśli Tomek pcha w prawo?", a + c - b, "W prawo: " + a + " + " + c + " = " + (a + c) + " N. W lewo: " + b + " N + Magda. Równowaga: Magda = " + (a + c) + " − " + b + " = " + (a + c - b) + " N."]; },
+      ])();
+      return { key: "three:" + v[0], l: 5, p: 24, t: "num", q: v[0], unit: "N", a: v[1], ex: v[2] };
+    } },
+    { id: "arrow", l: 4, w: 2, fn(rng) {
+      const cm = pick(rng, [1, 2, 3, 4, 5, 1.5, 2.5]), sc = pick(rng, [2, 5, 10, 20, 100]);
+      return { key: "arrow:" + cm + ":" + sc, l: 4, p: 21, t: "num", q: "Strzałka siły ma długość " + fmt(cm) + " cm, a 1 cm odpowiada sile " + sc + " N. Jaką wartość ma ta siła?", unit: "N", a: Math.round(cm * sc * 1e9) / 1e9,
+        ex: fmt(cm) + " · " + sc + " N = " + fmt(cm * sc) + " N." };
+    } },
+    { id: "perp", l: 6, w: 1, fn(rng) {
+      const t = pick(rng, [[3, 4, 5], [6, 8, 10], [30, 40, 50], [5, 12, 13]]);
+      return { key: "perp:" + t, l: 6, p: 33, t: "single", q: "Jaką wartość ma wypadkowa dwóch prostopadłych sił o wartościach " + t[0] + " N i " + t[1] + " N?", opts: shuffle(rng, [{ text: t[2] + " N", ok: true }, { text: t[0] + t[1] + " N", ok: false }, { text: t[1] - t[0] + " N", ok: false }, { text: t[1] + " N", ok: false }]),
+        ex: "Rysujemy prostokąt z bokami " + t[0] + " i " + t[1] + " i mierzymy przekątną: " + t[2] + " N. Jest mniejsza niż suma i większa niż każda z sił." };
+    } },
+    { id: "speedEq", l: 7, w: 2, fn(rng) {
+      const v = pick(rng, [["Samolot leci", "ciągu", "kN", [8, 12, 20]], ["Samochód jedzie", "napędzająca", "N", [600, 900, 1500]], ["Lokomotywa ciągnie wagon, który jedzie", "ciągu", "kN", [1, 3, 5]]]);
+      const f = pick(rng, v[3]);
+      return { key: "eq:" + v[0] + f, l: 7, p: 29, t: "num", q: v[0] + " ze stałą prędkością. Siła " + v[1] + " wynosi " + f + " " + v[2] + ". Jaka siła oporów ruchu działa?", unit: v[2], a: f,
+        ex: "Stała prędkość oznacza, że siły się równoważą (I zasada dynamiki), więc opory też wynoszą " + f + " " + v[2] + "." };
+    } },
+  ];
+
+  const TERMS = [
+    ["wielkość fizyczna", "to, co można zmierzyć: długość, czas, masa, siła…", 11],
+    ["pomiar", "porównanie mierzonej wielkości z przyjętą jednostką", 11],
+    ["układ SI", "Międzynarodowy Układ Jednostek Miar: metr (m), sekunda (s), kilogram (kg)", 14],
+    ["1 km / 1 dm / 1 cm / 1 mm", "1 km = 1000 m; 1 m = 10 dm = 100 cm = 1000 mm; 1 mm = 1000 µm", 12],
+    ["1 h / 1 min / 1 ms", "1 h = 60 min = 3600 s; 1 min = 60 s; 1 ms = 1/1000 s", 13],
+    ["niepewność pomiaru", "równa najmniejszej działce przyrządu; zapis 25 mm ± 1 mm → od 24 do 26 mm", 14],
+    ["średnia pomiarów", "suma wyników : liczba pomiarów; wielokrotny pomiar zwiększa dokładność", 17],
+    ["cyfry znaczące", "wszystkie cyfry oprócz zer na początku i na końcu liczby (20 080 → 2, 0, 0, 8)", 17],
+    ["zaokrąglanie", "wyniki pomiarów zaokrąglamy zwykle do 2 cyfr znaczących: 21,71 cm ≈ 22 cm", 17],
+    ["szacowanie", "zgadnięcie przybliżonego wyniku przed pomiarem – chroni przed grubymi błędami", 17],
+    ["siła (F)", "wielkość opisująca działanie jednego ciała na drugie; jednostka niuton (N); mierzymy siłomierzem", 20],
+    ["wektor siły", "ma wartość, kierunek, zwrot i punkt przyłożenia; rysujemy strzałką", 21],
+    ["siła wypadkowa", "jedna siła zastępująca kilka sił: ten sam zwrot → dodajemy, przeciwne → odejmujemy (zwrot większej)", 23],
+    ["siły równoważące się", "wypadkowa = 0 N", 24],
+    ["reguła równoległoboku (*)", "wypadkowa dwóch sił o różnych kierunkach to przekątna równoległoboku zbudowanego na tych siłach", 25],
+    ["bezwładność", "„niechęć” ciała do zmiany prędkości; im większa masa, tym większa bezwładność", 28],
+    ["I zasada dynamiki", "gdy siły się równoważą lub nie działają: ciało w spoczynku stoi, a w ruchu porusza się dalej prostoliniowo ze stałą prędkością", 28],
+  ];
+
+  /* mini-lekcje: szybka nauka */
+  const LEARN = [
+    { l: 1, title: "Jednostki długości i czasu", pages: "s. 11–13", say: "Podstawową jednostką długości jest metr, a czasu sekunda. Jeden kilometr to tysiąc metrów. Jeden metr to dziesięć decymetrów, sto centymetrów i tysiąc milimetrów. Jeden milimetr to tysiąc mikrometrów. Jedna godzina to sześćdziesiąt minut, czyli trzy tysiące sześćset sekund. Jedna minuta to sześćdziesiąt sekund. Jedna milisekunda to jedna tysięczna sekundy. Przykład: dwa i siedem dziesiątych metra to dwa tysiące siedemset milimetrów.",
+      html: "<b>Podstawowe jednostki:</b> metr (m) i sekunda (s).<br>1 km = 1000 m · 1 m = 10 dm = 100 cm = 1000 mm · 1 mm = 1000 µm<br>1 h = 60 min = 3600 s · 1 min = 60 s · 1 ms = 1/1000 s<br><i>Przykład:</i> 2,7 m = 2,7 · 1000 mm = 2700 mm. 5 h 15 min = 5 · 3600 s + 15 · 60 s = 18 900 s." },
+    { l: 2, title: "Pomiar, układ SI, niepewność", pages: "s. 14–15", say: "Pomiar to porównanie z jednostką. Na świecie używamy układu SI, czyli Międzynarodowego Układu Jednostek Miar: metr, sekunda, kilogram. Żaden pomiar nie jest idealnie dokładny. Niepewność pomiaru jest równa najmniejszej działce przyrządu. Linijka mierzy co milimetr, suwmiarka co jedną dziesiątą milimetra. Zapis dwadzieścia pięć milimetrów plus minus jeden milimetr oznacza długość od dwudziestu czterech do dwudziestu sześciu milimetrów.",
+      html: "<b>Układ SI</b> – metr, sekunda, kilogram (kwintal i karat są spoza SI).<br><b>Niepewność pomiaru</b> = najmniejsza działka przyrządu (linijka 1 mm, suwmiarka 0,1 mm).<br><b>Zapis ±:</b> 25 mm ± 1 mm → od 24 do 26 mm. 400 g ± 15 g → od 385 do 415 g.<br>Niedokładność wynika też ze sposobu mierzenia (krzywa linijka, czas wciśnięcia stopera)." },
+    { l: 3, title: "Średnia, cyfry znaczące, szacowanie", pages: "s. 16–19", say: "Żeby pomiar był dokładniejszy, mierzymy kilka razy i liczymy średnią. Cyfry znaczące to wszystkie cyfry oprócz zer na początku i na końcu liczby. Wyniki zaokrąglamy zwykle do dwóch cyfr znaczących. Na przykład dwadzieścia jeden przecinek siedemdziesiąt jeden centymetra to w przybliżeniu dwadzieścia dwa centymetry. Przed pomiarem warto oszacować wynik: sala lekcyjna ma sześć albo osiem metrów, a nie osiemdziesiąt.",
+      html: "<b>Średnia:</b> (6 s + 5 s + 5 s) : 3 = 5,33… s ≈ <b>5,3 s</b>.<br><b>Cyfry znaczące:</b> bez zer na początku i końcu – 0,0203 → 3 cyfry; 45 000 → 2; 20 080 → 4.<br><b>Zaokrąglamy do 2 cyfr znaczących:</b> 21,714 cm ≈ 22 cm · 0,003972 kg ≈ 0,0040 kg · 2785,3 kg ≈ 2800 kg.<br><b>Szacowanie:</b> sala ma ok. 8 m (0,008 km), a nie 800 m.<br><b>Sprytny pomiar:</b> zmierz 10 zapałek albo 100 kartek i podziel." },
+    { l: 4, title: "Siła", pages: "s. 20–22", say: "Siła opisuje działanie jednego ciała na drugie. Oznaczamy ją literą F, a jej jednostką jest niuton. Siłę mierzymy siłomierzem. Siła jest wielkością wektorową. Ma wartość, kierunek, zwrot i punkt przyłożenia, dlatego rysujemy ją strzałką. Masa nie jest wektorem. Działanie siły może wprawić ciało w ruch, zatrzymać je albo zmienić jego kształt.",
+      html: "<b>Siła (F)</b> – działanie jednego ciała na drugie. Jednostka: <b>niuton (N)</b>, mierzymy <b>siłomierzem</b>. Czekolada 100 g to ok. 1 N.<br><b>Wektor</b> = wartość + kierunek + zwrot + punkt przyłożenia (strzałka). Masa NIE jest wektorem.<br><b>Skala:</b> 1 cm → 2 N, więc strzałka 3 cm = 6 N.<br>Skutki działania siły: ruch, zatrzymanie, zmiana kształtu." },
+    { l: 5, title: "Siła wypadkowa", pages: "s. 23–24", say: "Siła wypadkowa zastępuje kilka sił. Jeśli siły mają ten sam zwrot, dodajemy ich wartości. Jeśli mają przeciwne zwroty, odejmujemy, a wypadkowa ma zwrot większej siły. Na przykład sto pięćdziesiąt niutonów w prawo i sto niutonów w lewo daje pięćdziesiąt niutonów w prawo. Gdy wypadkowa wynosi zero, mówimy, że siły się równoważą.",
+      html: "<b>Ten sam zwrot:</b> dodajemy → 100 N + 150 N = 250 N.<br><b>Przeciwne zwroty:</b> odejmujemy, zwrot większej → 150 N − 100 N = 50 N w stronę 150 N.<br><b>Równowaga:</b> wypadkowa = 0 N (np. 100 N i 100 N w przeciwne strony).<br>Przykład z testu: Paweł 100 N w lewo, Gaweł 300 N w prawo → <b>200 N w prawo</b>." },
+    { l: 6, title: "Równoległobok i składowe (*)", pages: "s. 25–27", say: "To temat dodatkowy. Gdy siły mają różne kierunki, rysujemy równoległobok, którego bokami są siły. Przekątna to siła wypadkowa. Jest ona mniejsza niż suma sił. Na przykład dwie prostopadłe siły trzy i cztery niutony dają wypadkową pięć niutonów. Rozłożyć siłę na składowe to przedstawić ją jako wypadkową dwóch sił, na przykład poziomej i pionowej.",
+      html: "<b>Reguła równoległoboku:</b> boki = siły, przekątna = wypadkowa.<br>Siły pod kątem dają wypadkową <b>mniejszą niż suma</b> (holowniki 2 × 50 kN → 80 kN).<br>Prostopadłe 3 N i 4 N → <b>5 N</b>.<br><b>Składowe:</b> siłę, którą ciągniemy sanki, rozkładamy na poziomą (ciągnie do przodu) i pionową." },
+    { l: 7, title: "Bezwładność i I zasada dynamiki", pages: "s. 28–30", say: "Pierwsza zasada dynamiki mówi: gdy na ciało nie działa żadna siła albo siły się równoważą, to ciało nieruchome nadal stoi, a poruszające się porusza się dalej w tę samą stronę i z tą samą prędkością. Ciała zatrzymują się przez siły oporu, na przykład tarcie. Bezwładność to niechęć ciała do zmiany prędkości. Im większa masa, tym większa bezwładność. Gdy samolot leci ze stałą prędkością, siła ciągu równa się sile oporu powietrza.",
+      html: "<b>I zasada dynamiki (Newton):</b> gdy siły się równoważą (albo nie działają), ciało w spoczynku stoi, a ciało w ruchu porusza się dalej <b>prostoliniowo ze stałą prędkością</b>.<br>Ciała zwalniają przez <b>siły oporu</b> (tarcie, opór powietrza), a nie dlatego, że „siła się skończyła”.<br><b>Bezwładność</b> rośnie z <b>masą</b> (wagon &gt; szafa &gt; długopis).<br><b>Stała prędkość</b> → ciąg = opory (samolot 8 kN ciągu → 8 kN oporu)." },
+  ];
+
+  const api = { LESSONS, Q, GEN, TERMS, LEARN, fmt };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.FizData = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script id="fiz-engine">
+(function (root) {
+  "use strict";
+  const D = root.FizData || (typeof require !== "undefined" ? require("./fiz_data.js") : null);
+
+  function makeRng(seed) {
+    if (seed == null) return Math.random;
+    let a = seed | 0;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
+  function shuffle(rng, arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function sample(rng, arr, n) { return shuffle(rng, arr).slice(0, n); }
+
+  /* ---------- normalizacja pytań statycznych ---------- */
+  function fromStatic(src, rng) {
+    const q = { key: src.id, l: src.l, p: src.p, t: src.t, q: src.q, ex: src.ex };
+    if (src.t === "single") {
+      q.opts = shuffle(rng, src.o.map((text, i) => ({ text, ok: i === 0 })));
+    } else if (src.t === "multi") {
+      q.opts = shuffle(rng, src.o.map((o) => ({ text: o[0], ok: o[1] })));
+    } else if (src.t === "tf") {
+      q.a = src.a;
+    } else if (src.t === "order") {
+      q.items = src.items.slice();
+      q.shuffled = shuffleNotIdentity(rng, src.items.map((_, i) => i));
+    } else if (src.t === "open") {
+      q.key_points = src.key.slice();
+    } else if (src.t === "match") {
+      q.left = src.pairs.map((p) => p[0]);
+      q.right = shuffle(rng, src.pairs.map((p) => p[1]).concat(src.extra || []));
+      q.answer = src.pairs.map((p) => q.right.indexOf(p[1]));
+    }
+    return q;
+  }
+  function shuffleNotIdentity(rng, idx) {
+    for (let i = 0; i < 20; i++) {
+      const s = shuffle(rng, idx);
+      if (s.some((v, k) => v !== k)) return s;
+    }
+    return idx.slice().reverse();
+  }
+  function single(key, l, p, qtext, correct, wrongs, ex, rng) {
+    return { key, l, p, t: "single", q: qtext, ex, opts: shuffle(rng, [{ text: correct, ok: true }].concat(wrongs.map((w) => ({ text: w, ok: false })))) };
+  }
+  function match(key, l, p, qtext, pairs, ex, rng, extra) {
+    const right = shuffle(rng, pairs.map((x) => x[1]).concat(extra || []));
+    return { key, l, p, t: "match", q: qtext, ex, left: pairs.map((x) => x[0]), right, answer: pairs.map((x) => right.indexOf(x[1])) };
+  }
+
+  const GEN = D.GEN;
+  /* ---------- wybór pytania ---------- */
+  function generate(opts) {
+    const rng = makeRng(opts && opts.seed != null ? opts.seed : null);
+    const lessons = (opts && opts.lessons) || [1, 2, 3, 4, 5, 6, 7];
+    const statics = D.Q.filter((q) => lessons.indexOf(q.l) !== -1);
+    const gens = GEN.filter((g) => lessons.indexOf(g.l) !== -1);
+    const genWeight = gens.reduce((s, g) => s + g.w, 0);
+    const total = statics.length + genWeight * 4;
+    if (!total) return null;
+    let r = rng() * total;
+    if (r < statics.length || !gens.length) return fromStatic(statics[Math.floor(rng() * statics.length)], rng);
+    r = (r - statics.length) / 4;
+    for (const g of gens) { if (r < g.w) return g.fn(rng, lessons); r -= g.w; }
+    return gens[gens.length - 1].fn(rng, lessons);
+  }
+
+  function byKind(t) { return D.Q.filter((q) => q.t === t); }
+
+  /* ---------- ocena ---------- */
+  function maxPoints(q) { return q.t === "match" || q.t === "order" ? 2 : 1; }
+
+  /** user: single → index opts; tf → bool; multi → array of indices; order → array of item indices in chosen order; match → array of right indices; num → string */
+  function check(q, user) {
+    const max = maxPoints(q);
+    if (q.t === "single") {
+      if (user == null || !q.opts[user]) return { valid: false };
+      const ok = !!q.opts[user].ok;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: q.opts[user].text };
+    }
+    if (q.t === "tf") {
+      if (user !== true && user !== false) return { valid: false };
+      const ok = user === q.a;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: user ? "Prawda" : "Fałsz" };
+    }
+    if (q.t === "multi") {
+      if (!Array.isArray(user) || !user.length) return { valid: false };
+      const want = q.opts.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0).sort().join(",");
+      const got = user.slice().sort().join(",");
+      const ok = want === got;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: user.map((i) => q.opts[i].text).join("; ") };
+    }
+    if (q.t === "order") {
+      if (!Array.isArray(user) || user.length !== q.items.length) return { valid: false };
+      const good = user.filter((v, i) => v === i).length;
+      const ok = good === q.items.length;
+      const points = ok ? 2 : good >= q.items.length - 2 && q.items.length >= 3 ? 1 : 0;
+      return { valid: true, ok, points, max, userText: user.map((i) => q.items[i]).join(" → ") };
+    }
+    if (q.t === "match") {
+      if (!Array.isArray(user) || user.length !== q.left.length || user.some((v) => v == null || v < 0)) return { valid: false };
+      const good = user.filter((v, i) => v === q.answer[i]).length;
+      const ok = good === q.left.length;
+      const points = ok ? 2 : good === q.left.length - 1 ? 1 : 0;
+      return { valid: true, ok, points, max, good, userText: q.left.map((l, i) => l + " – " + q.right[user[i]]).join("; ") };
+    }
+    if (q.t === "open") {
+      if (!Array.isArray(user)) return { valid: false };
+      const need = Math.ceil(q.key_points.length * 2 / 3);
+      const ok = user.length >= need;
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: user.length + "/" + q.key_points.length + " punktów z klucza" };
+    }
+    if (q.t === "num") {
+      const s = String(user == null ? "" : user).replace(/[\s\u00A0]/g, "").replace(",", ".");
+      if (!/^-?(\d+(\.\d+)?|\.\d+)$/.test(s)) return { valid: false };
+      const ok = Math.abs(Number(s) - q.a) <= 1e-9 * Math.max(1, Math.abs(q.a));
+      return { valid: true, ok, points: ok ? 1 : 0, max, userText: s.replace(".", ",") + " " + (q.unit || "") };
+    }
+    return { valid: false };
+  }
+
+  function answerText(q) {
+    if (q.t === "single") return q.opts.find((o) => o.ok).text;
+    if (q.t === "tf") return q.a ? "Prawda" : "Fałsz";
+    if (q.t === "multi") return q.opts.filter((o) => o.ok).map((o) => o.text).join("; ");
+    if (q.t === "order") return q.items.join(" → ");
+    if (q.t === "match") return q.left.map((l, i) => l + " – " + q.right[q.answer[i]]).join("; ");
+    if (q.t === "num") return D.fmt(q.a) + " " + (q.unit || "");
+    if (q.t === "open") return q.key_points.join(" ");
+    return "";
+  }
+
+  /* ---------- fiszki ---------- */
+  function flashcards(lessons) {
+    const lOf = (p) => (p <= 13 ? 1 : p <= 15 ? 2 : p <= 19 ? 3 : p <= 22 ? 4 : p <= 24 ? 5 : p <= 27 ? 6 : 7);
+    return D.TERMS.filter((t) => lessons.indexOf(lOf(t[2])) !== -1).map((t) => ({ key: "fc:" + t[0], l: lOf(t[2]), front: t[0], back: t[1] + " <i>(s. " + t[2] + ")</i>" }));
+  }
+
+  const api = { generate, check, maxPoints, answerText, flashcards, GEN, fromStatic, byKind, makeRng, shuffle };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.FizEngine = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script id="fiz-ui">
+(function () {
+  "use strict";
+  const E = window.FizEngine, D = window.FizData;
+  const $ = (id) => document.getElementById(id);
+  const STATS = "lucja-fiz-stats-v1", WRONG = "lucja-fiz-wrong-v1", EXAMS = "lucja-fiz-exams-v1", CARDS = "lucja-fiz-cards-v1";
+  const LETTERS = "ABCDEFGH";
+  const PRAISE = ["Brawo, dobrze!", "Świetnie, zgadza się!", "Super, poprawna odpowiedź!", "Tak trzymać!", "Doskonale!"];
+
+  function load(k, def) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? def : v; } catch (e) { return def; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  let stats = load(STATS, { c: 0, w: 0, byL: {} });
+  let wrong = load(WRONG, []); // pełne obiekty pytań
+  let mode = "practice";
+  let current = null, checked = false, sel = null, recent = [];
+  let exam = null, examCount = 15;
+  let deck = [], deckIdx = 0, known = load(CARDS, {});
+
+  const LN = (l) => D.LESSONS[l] || "";
+  function lessons() { return [1, 2, 3, 4, 5, 6, 7].filter((l) => $("f-l" + l).checked); }
+
+  /* ---------- tabele ściągawki ---------- */
+  function fillCheat() {}
+
+  /* ---------- statystyki ---------- */
+  function renderStats() {
+    const t = stats.c + stats.w;
+    $("f-score").innerHTML = "Wynik: " + stats.c + "/" + t + (t ? " <span>· " + Math.round((stats.c / t) * 100) + "%</span>" : "");
+    $("f-lesson-stats").innerHTML = [1, 2, 3, 4, 5, 6, 7].map((l) => {
+      const s = stats.byL[l];
+      if (!s || !(s.c + s.w)) return "";
+      return "<span>" + LN(l) + ": " + Math.round((s.c / (s.c + s.w)) * 100) + "% (" + s.c + "/" + (s.c + s.w) + ")</span>";
+    }).join("");
+    $("f-wrong-count").textContent = wrong.length ? "(" + wrong.length + ")" : "";
+  }
+  function record(q, ok) {
+    stats[ok ? "c" : "w"]++;
+    stats.byL[q.l] = stats.byL[q.l] || { c: 0, w: 0 };
+    stats.byL[q.l][ok ? "c" : "w"]++;
+    save(STATS, stats);
+    const i = wrong.findIndex((x) => x.key === q.key);
+    if (ok && i !== -1) wrong.splice(i, 1);
+    if (!ok && i === -1) { wrong.push(q); if (wrong.length > 60) wrong.shift(); }
+    save(WRONG, wrong);
+    renderStats();
+  }
+
+  /* ---------- rysowanie pytania ---------- */
+  function typeLabel(q) {
+    return { single: "Wybierz jedną odpowiedź", tf: "Prawda czy fałsz?", multi: "Zaznacz wszystkie poprawne", order: "Ustal kolejność", match: "Przyporządkuj", num: "Oblicz", open: "Pytanie otwarte – sprawdź się z kluczem" }[q.t];
+  }
+
+  function render(q, label) {
+    current = q; checked = false;
+    sel = q.t === "multi" || q.t === "open" ? [] : q.t === "order" ? [] : q.t === "match" ? q.left.map(() => -1) : null;
+    $("f-card").style.display = "";
+    $("f-q-cat").textContent = label;
+    $("f-q-text").textContent = q.q;
+    const area = $("f-answer-area");
+    let h = "";
+    if (q.t === "single") {
+      h = '<div class="b-opts">' + q.opts.map((o, i) => '<button type="button" class="b-opt" data-i="' + i + '"><span class="lt">' + LETTERS[i] + ".</span><span>" + esc(o.text) + "</span></button>").join("") + "</div>";
+    } else if (q.t === "tf") {
+      h = '<div class="b-tf"><button type="button" class="b-opt" data-v="1">P – prawda</button><button type="button" class="b-opt" data-v="0">F – fałsz</button></div>';
+    } else if (q.t === "multi") {
+      h = '<div class="b-opts">' + q.opts.map((o, i) => '<label class="b-opt" data-i="' + i + '"><input type="checkbox" data-i="' + i + '"><span>' + esc(o.text) + "</span></label>").join("") + "</div>";
+    } else if (q.t === "order") {
+      h = '<div class="small">Klikaj w kolejności. Kliknięcie wybranego elementu cofa go.</div><div class="b-order-chosen" id="f-ord-chosen"></div><div class="b-order-pool" id="f-ord-pool"></div>';
+    } else if (q.t === "match") {
+      h = '<table class="b-match"><tbody>' + q.left.map((l, i) => '<tr data-i="' + i + '"><td>' + esc(l) + '</td><td><select data-i="' + i + '" aria-label="' + esc(l) + '"><option value="-1">— wybierz —</option>' +
+        q.right.map((r, j) => '<option value="' + j + '">' + esc(r) + "</option>").join("") + "</select></td></tr>").join("") + "</tbody></table>";
+    } else if (q.t === "open") {
+      h = '<textarea id="f-open-txt" class="w-open-txt" rows="6" placeholder="Napisz odpowiedź w kilku zdaniach (albo powiedz ją na głos), a potem porównaj z kluczem."></textarea>' +
+        '<button type="button" class="btn btn-ghost" id="f-open-reveal">Pokaż klucz odpowiedzi</button>' +
+        '<div id="f-open-key" hidden><p class="small"><b>Zaznacz elementy, które znalazły się w Twojej odpowiedzi:</b></p><div class="b-opts">' +
+        q.key_points.map((k, i) => '<label class="b-opt" data-i="' + i + '"><input type="checkbox" data-i="' + i + '"><span>' + esc(k) + "</span></label>").join("") + "</div></div>";
+    } else if (q.t === "num") {
+      h = '<div class="b-num"><b>Wynik:</b><input id="f-num-in" inputmode="decimal" autocomplete="off" aria-label="Wynik" placeholder="np. 2,5"><span>' + q.unit + "</span></div>" +
+        '<p class="small">Wpisz samą liczbę (przecinek albo kropka). Jednostka jest już podana.</p>';
+    }
+    area.innerHTML = h;
+    // zdarzenia
+    if (q.t === "single") area.querySelectorAll(".b-opt").forEach((b) => b.addEventListener("click", () => { if (checked) return; sel = Number(b.dataset.i); submit(); }));
+    if (q.t === "tf") area.querySelectorAll(".b-opt").forEach((b) => b.addEventListener("click", () => { if (checked) return; sel = b.dataset.v === "1"; submit(); }));
+    if (q.t === "multi") area.querySelectorAll("input").forEach((c) => c.addEventListener("change", () => {
+      const i = Number(c.dataset.i);
+      sel = sel.filter((x) => x !== i); if (c.checked) sel.push(i);
+      c.closest(".b-opt").classList.toggle("sel", c.checked);
+    }));
+    if (q.t === "order") drawOrder();
+    if (q.t === "open") {
+      $("f-open-reveal").addEventListener("click", () => { $("f-open-key").hidden = false; $("f-open-reveal").hidden = true; $("f-btn-check").hidden = false; });
+      area.querySelectorAll("#f-open-key input").forEach((c) => c.addEventListener("change", () => {
+        const i = Number(c.dataset.i);
+        sel = sel.filter((x) => x !== i); if (c.checked) sel.push(i);
+        c.closest(".b-opt").classList.toggle("sel", c.checked);
+      }));
+    }
+    if (q.t === "match") area.querySelectorAll("select").forEach((s) => s.addEventListener("change", () => { sel[Number(s.dataset.i)] = Number(s.value); }));
+    $("f-btn-check").hidden = q.t === "single" || q.t === "tf" || q.t === "open";
+    $("f-btn-check").disabled = false;
+    $("f-btn-next").hidden = true;
+    const fb = $("f-feedback"); fb.className = "fb"; fb.innerHTML = "";
+    const first = area.querySelector("input,select,button"); if (first && q.t === "num") first.focus();
+    window.FizCurrent = q;
+    document.dispatchEvent(new CustomEvent("fiz:render", { detail: q }));
+  }
+
+  function drawOrder() {
+    const q = current;
+    const chosen = $("f-ord-chosen"), pool = $("f-ord-pool");
+    chosen.innerHTML = sel.map((i, k) => '<button type="button" class="b-chip" data-i="' + i + '"><span class="n">' + (k + 1) + ".</span>" + esc(q.items[i]) + "</button>").join("");
+    pool.innerHTML = q.shuffled.filter((i) => sel.indexOf(i) === -1).map((i) => '<button type="button" class="b-chip" data-i="' + i + '">' + esc(q.items[i]) + "</button>").join("");
+    chosen.querySelectorAll(".b-chip").forEach((b) => b.addEventListener("click", () => { if (checked) return; sel = sel.filter((x) => x !== Number(b.dataset.i)); drawOrder(); }));
+    pool.querySelectorAll(".b-chip").forEach((b) => b.addEventListener("click", () => { if (checked) return; sel.push(Number(b.dataset.i)); drawOrder(); }));
+  }
+
+  function readUser() {
+    if (current.t === "num") return $("f-num-in").value;
+    return sel;
+  }
+
+  function markAnswers(res) {
+    const q = current, area = $("f-answer-area");
+    area.querySelectorAll("button,input,select").forEach((el) => (el.disabled = true));
+    if (q.t === "single") area.querySelectorAll(".b-opt").forEach((b) => {
+      const i = Number(b.dataset.i);
+      if (q.opts[i].ok) b.classList.add("right"); else if (i === sel) b.classList.add("wrong");
+    });
+    if (q.t === "tf") area.querySelectorAll(".b-opt").forEach((b) => {
+      const v = b.dataset.v === "1";
+      if (v === q.a) b.classList.add("right"); else if (v === sel) b.classList.add("wrong");
+    });
+    if (q.t === "multi") area.querySelectorAll(".b-opt").forEach((b) => {
+      const i = Number(b.dataset.i), picked = sel.indexOf(i) !== -1;
+      if (q.opts[i].ok) b.classList.add("right"); else if (picked) b.classList.add("wrong");
+    });
+    if (q.t === "match") area.querySelectorAll("tr").forEach((tr) => {
+      const i = Number(tr.dataset.i);
+      tr.classList.add(sel[i] === q.answer[i] ? "right" : "wrong");
+    });
+  }
+
+  function warn(msg) { const fb = $("f-feedback"); fb.className = "fb show hintonly"; fb.innerHTML = '<div class="title">' + msg + "</div>"; }
+
+  function submit() {
+    if (!current || checked) return;
+    const res = E.check(current, readUser());
+    if (!res.valid) {
+      warn(current.t === "match" ? "Dopasuj wszystkie elementy." : current.t === "order" ? "Ułóż wszystkie elementy." : current.t === "multi" ? "Zaznacz przynajmniej jedną odpowiedź." : "Wpisz liczbę.");
+      return;
+    }
+    if (exam && !exam.done) { exam.answers.push(res); exam.i++; if (exam.i < exam.total) showExamQ(); else finishExam(); return; }
+    checked = true;
+    record(current, res.ok);
+    markAnswers(res);
+    const fb = $("f-feedback");
+    const pg = current.p ? '<div class="b-pg">📖 podręcznik, s. ' + current.p + "</div>" : "";
+    if (current.t === "open") {
+      fb.className = "fb show " + (res.ok ? "ok" : "bad");
+      fb.innerHTML = '<div class="title">' + (res.ok ? "Dobra odpowiedź! " : "Do uzupełnienia. ") + "Masz " + res.userText + ".</div>" +
+        (res.ok ? "" : "<p>Dopisz w myślach brakujące elementy klucza. Pytanie wróci w „Powtórce błędów”.</p>") + esc(current.ex);
+    } else if (res.ok) {
+      fb.className = "fb show ok";
+      fb.innerHTML = '<div class="title">' + PRAISE[Math.floor(Math.random() * PRAISE.length)] + "</div>" + esc(current.ex) + pg;
+    } else {
+      fb.className = "fb show bad";
+      const part = res.points > 0 ? "Prawie! (" + res.points + "/" + res.max + " pkt) " : "Nie tym razem. ";
+      fb.innerHTML = '<div class="title">' + part + "</div><p><b>Poprawnie:</b> " + esc(E.answerText(current)) + "</p>" + esc(current.ex) + pg;
+    }
+    $("f-btn-check").hidden = true;
+    $("f-btn-next").hidden = false;
+    $("f-btn-next").focus();
+    document.dispatchEvent(new CustomEvent("fiz:answered"));
+  }
+
+  function next() {
+    const ls = lessons();
+    if (mode === "review") {
+      const pool = wrong.filter((q) => ls.indexOf(q.l) !== -1);
+      if (!pool.length) { $("f-card").style.display = "none"; current = null; showWarn("Brak błędów do powtórki w zaznaczonych tematach. Super!"); return; }
+      hideWarn();
+      const cand = pool.filter((q) => !current || q.key !== current.key);
+      const q = JSON.parse(JSON.stringify((cand.length ? cand : pool)[Math.floor(Math.random() * (cand.length ? cand.length : pool.length))]));
+      reshuffle(q);
+      render(q, "Powtórka · " + LN(q.l) + " · " + typeLabel(q));
+      return;
+    }
+    if (!ls.length) { $("f-card").style.display = "none"; current = null; showWarn("Zaznacz chociaż jeden temat."); return; }
+    hideWarn();
+    let q;
+    for (let i = 0; i < 25; i++) { q = E.generate({ lessons: ls }); if (recent.indexOf(q.key) === -1) break; }
+    recent.push(q.key); if (recent.length > 30) recent.shift();
+    render(q, LN(q.l) + " · " + typeLabel(q));
+  }
+  function reshuffle(q) {
+    const sh = (a) => E.shuffle(Math.random, a);
+    if (q.t === "single" || q.t === "multi") q.opts = sh(q.opts);
+    if (q.t === "order") q.shuffled = sh(q.items.map((_, i) => i));
+    if (q.t === "match") { const pairs = q.left.map((l, i) => q.right[q.answer[i]]); q.right = sh(q.right); q.answer = pairs.map((r) => q.right.indexOf(r)); }
+  }
+  function showWarn(m) { $("f-warn").textContent = m; $("f-warn").classList.add("on"); }
+  function hideWarn() { $("f-warn").classList.remove("on"); }
+
+  /* ---------- tryby ---------- */
+  function setMode(m) {
+    if (exam && !exam.done) return;
+    mode = m; exam = null;
+    ["practice", "review", "cards", "exam"].forEach((x) => $("f-mode-" + x).setAttribute("aria-pressed", x === m ? "true" : "false"));
+    $("f-exam-summary").classList.remove("on");
+    $("f-exam-setup").classList.toggle("on", m === "exam");
+    $("f-cards").classList.toggle("on", m === "cards");
+    hideWarn();
+    if (m === "exam") { current = null; $("f-card").style.display = "none"; renderHistory(); }
+    else if (m === "cards") { current = null; $("f-card").style.display = "none"; buildDeck(); }
+    else next();
+  }
+
+  /* ---------- fiszki ---------- */
+  function buildDeck() {
+    const ls = lessons();
+    if (!ls.length) { showWarn("Zaznacz chociaż jeden temat."); $("f-cards").classList.remove("on"); return; }
+    const all = E.flashcards(ls);
+    const unknown = all.filter((c) => !known[c.key]);
+    deck = E.shuffle(Math.random, unknown.length ? unknown : all);
+    deckIdx = 0;
+    $("f-cards").classList.add("on");
+    showCard();
+  }
+  function showCard() {
+    const ls = lessons();
+    const all = E.flashcards(ls);
+    const k = all.filter((c) => known[c.key]).length;
+    $("f-fc-progress").textContent = "Umiesz " + k + " z " + all.length + " fiszek." + (k === all.length ? " Wszystkie opanowane – brawo! Kolejne okrążenie dla utrwalenia." : "");
+    if (deckIdx >= deck.length) { buildDeck(); return; }
+    const c = deck[deckIdx];
+    $("f-fc-meta").textContent = LN(c.l) + " · fiszka " + (deckIdx + 1) + "/" + deck.length;
+    $("f-fc-front").textContent = c.front;
+    $("f-fc-back").innerHTML = c.back;
+    $("f-fc-back").hidden = true;
+    $("f-fc-show").hidden = false; $("f-fc-know").hidden = true; $("f-fc-again").hidden = true;
+    document.dispatchEvent(new CustomEvent("fiz:card", { detail: { card: c, side: "front" } }));
+  }
+  function cardShow() { $("f-fc-back").hidden = false; $("f-fc-show").hidden = true; $("f-fc-know").hidden = false; $("f-fc-again").hidden = false; document.dispatchEvent(new CustomEvent("fiz:card", { detail: { card: deck[deckIdx], side: "back" } })); }
+  function cardKnow() { known[deck[deckIdx].key] = 1; save(CARDS, known); deckIdx++; showCard(); }
+  function cardAgain() { const c = deck[deckIdx]; delete known[c.key]; save(CARDS, known); deck.push(c); deckIdx++; showCard(); }
+
+  /* ---------- sprawdzian ---------- */
+  function fmtTime(ms) { const t = Math.round(ms / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+  function gradeFor(pct) {
+    if (pct >= 96) return "celujący (6)";
+    if (pct >= 85) return "bardzo dobry (5)";
+    if (pct >= 70) return "dobry (4)";
+    if (pct >= 50) return "dostateczny (3)";
+    if (pct >= 30) return "dopuszczający (2)";
+    return "niedostateczny (1)";
+  }
+  function renderHistory() {
+    const l = load(EXAMS, []);
+    $("f-exam-history").innerHTML = l.slice().reverse().map((e) => "<li>" + esc(e.date) + " — " + e.pts + "/" + e.max + " pkt (" + e.pct + "%), czas " + esc(e.time) + "</li>").join("");
+  }
+  function buildExam(n, ls) {
+    const qs = [], keys = new Set();
+    // co najmniej ~20% zadań za 2 pkt (przyporządkowanie / kolejność)
+    const wantBig = 0;
+    let big = 0, guard = 0;
+    while (qs.length < n && guard++ < 2000) {
+      const q = E.generate({ lessons: ls, noOpen: true });
+      if (keys.has(q.key)) continue;
+      const isBig = q.t === "match" || q.t === "order";
+      if (!isBig && qs.length - big >= n - wantBig && big < wantBig) continue;
+      if (isBig && big >= wantBig + 2) continue;
+      keys.add(q.key); qs.push(q); if (isBig) big++;
+    }
+    // przeplot lekcji
+    return qs.sort((a, b) => a.l - b.l || Math.random() - 0.5);
+  }
+  function startExam() {
+    const ls = lessons();
+    if (!ls.length) { showWarn("Zaznacz chociaż jeden temat."); return; }
+    hideWarn();
+    exam = { total: examCount, qs: buildExam(examCount, ls), answers: [], i: 0, start: Date.now(), done: false, ls };
+    document.body.classList.add("fexam");
+    $("f-exam-setup").classList.remove("on");
+    exam.timer = setInterval(updProg, 1000);
+    window.scrollTo({ top: $("f-quiz").offsetTop - 10 });
+    showExamQ();
+  }
+  function updProg() { if (exam && !exam.done) $("f-progress").textContent = "Pytanie " + (exam.i + 1) + " z " + exam.total + " · " + fmtTime(Date.now() - exam.start); }
+  function showExamQ() {
+    const q = exam.qs[exam.i];
+    render(q, "Pytanie " + (exam.i + 1) + " · " + typeLabel(q) + " · " + E.maxPoints(q) + " pkt");
+    $("f-btn-check").hidden = false;
+    $("f-btn-check").textContent = exam.i === exam.total - 1 ? "Zakończ" : "Dalej";
+    if (q.t === "single" || q.t === "tf") {
+      // w sprawdzianie: zaznacz, a potem „Dalej” (można zmienić zdanie)
+      const area = $("f-answer-area");
+      area.querySelectorAll(".b-opt").forEach((b) => {
+        const nb = b.cloneNode(true); b.replaceWith(nb);
+        nb.addEventListener("click", () => {
+          sel = q.t === "single" ? Number(nb.dataset.i) : nb.dataset.v === "1";
+          area.querySelectorAll(".b-opt").forEach((x) => x.classList.toggle("sel", x === nb));
+        });
+      });
+    }
+    updProg();
+  }
+  function stopExam() {
+    if (!exam || exam.done) return;
+    if (!confirm("Przerwać sprawdzian? Wynik nie zostanie zapisany.")) return;
+    clearInterval(exam.timer); exam = null;
+    document.body.classList.remove("fexam");
+    $("f-btn-check").textContent = "Sprawdź";
+    setMode("exam");
+  }
+  function finishExam() {
+    clearInterval(exam.timer); exam.done = true; current = null;
+    document.body.classList.remove("fexam");
+    $("f-btn-check").textContent = "Sprawdź";
+    $("f-card").style.display = "none";
+    $("f-progress").textContent = "";
+    let pts = 0, max = 0;
+    const byL = {}, wrongLines = [];
+    const rows = exam.qs.map((q, i) => {
+      const a = exam.answers[i];
+      pts += a.points; max += a.max;
+      byL[q.l] = byL[q.l] || { p: 0, m: 0 }; byL[q.l].p += a.points; byL[q.l].m += a.max;
+      record(q, a.ok);
+      if (!a.ok) wrongLines.push("- " + q.q + " → odp.: " + a.userText + "; poprawnie: " + E.answerText(q));
+      return '<tr class="' + (a.ok ? "ok" : "bad") + '"><td>' + (i + 1) + "</td><td>" + esc(q.q) +
+        (a.ok ? "" : "<details><summary>Wyjaśnienie</summary>" + esc(q.ex) + "</details>") +
+        "</td><td>" + esc(a.userText) + "</td><td>" + esc(E.answerText(q)) + '</td><td class="res">' + a.points + "/" + a.max + "</td></tr>";
+    }).join("");
+    const pct = Math.round((pts / max) * 100);
+    const entry = { date: new Date().toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" }), pts, max, pct, grade: gradeFor(pct), time: fmtTime(Date.now() - exam.start) };
+    const hist = load(EXAMS, []); hist.push(entry); save(EXAMS, hist.slice(-10));
+    const lLine = Object.keys(byL).map((l) => LN(Number(l)) + ": " + byL[l].p + "/" + byL[l].m).join(" · ");
+    const text = ["Kartkówka próbna — fizyka: pomiary i siły", "Data: " + entry.date, "Wynik: " + pts + "/" + max + " pkt (" + pct + "%) · ocena orientacyjna: " + entry.grade, "Czas: " + entry.time, lLine]
+      .concat(wrongLines.length ? ["Błędy:"].concat(wrongLines) : ["Bez błędów!"]).join("\n");
+    $("f-summary-box").innerHTML =
+      '<div class="sum-head"><span class="sum-score">' + pts + "/" + max + " pkt</span><span><strong>" + pct + "%</strong> · ocena orientacyjna: <strong>" + entry.grade + "</strong> · czas " + entry.time + "</span></div>" +
+      '<p class="lead" style="margin:0 0 6px;">' + lLine + ". Skala ocen jest orientacyjna — w Twojej szkole może być inna. Błędne pytania trafiły do „Powtórki błędów”.</p>" +
+      '<table class="sum-table"><thead><tr><th>#</th><th>Zadanie</th><th>Twoja odpowiedź</th><th>Poprawnie</th><th>pkt</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+      '<div class="sum-actions"><button type="button" class="btn btn-primary" id="f-btn-again">Nowy sprawdzian</button>' +
+      '<button type="button" class="btn btn-ghost" id="f-btn-copy">Kopiuj wynik</button>' +
+      '<button type="button" class="btn btn-ghost" id="f-btn-review">Powtórz błędy</button>' +
+      '<button type="button" class="btn btn-ghost" id="f-btn-back">Wróć do ćwiczeń</button></div>';
+    $("f-exam-summary").classList.add("on");
+    $("f-btn-again").addEventListener("click", () => setMode("exam"));
+    $("f-btn-back").addEventListener("click", () => setMode("practice"));
+    $("f-btn-review").addEventListener("click", () => setMode("review"));
+    $("f-btn-copy").addEventListener("click", (ev) => {
+      const btn = ev.currentTarget;
+      const done = () => { btn.textContent = "Skopiowano ✓"; setTimeout(() => (btn.textContent = "Kopiuj wynik"), 2000); };
+      const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    });
+    window.scrollTo({ top: $("f-quiz").offsetTop - 10 });
+  }
+
+  /* ---------- zdarzenia ---------- */
+  $("f-btn-check").addEventListener("click", submit);
+  $("f-btn-next").addEventListener("click", next);
+  $("f-btn-stop").addEventListener("click", stopExam);
+  $("f-btn-exam-start").addEventListener("click", startExam);
+  $("f-btn-reset").addEventListener("click", () => {
+    if (!confirm("Wyczyścić wyniki, listę błędów i postęp fiszek z fizyki?")) return;
+    stats = { c: 0, w: 0, byL: {} }; wrong = []; known = {};
+    save(STATS, stats); save(WRONG, wrong); save(CARDS, known); renderStats();
+  });
+  ["practice", "review", "cards", "exam"].forEach((m) => $("f-mode-" + m).addEventListener("click", () => setMode(m)));
+  document.querySelectorAll(".f-count-btn").forEach((b) => b.addEventListener("click", () => {
+    examCount = Number(b.dataset.n);
+    document.querySelectorAll(".f-count-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  }));
+  [1, 2, 3, 4, 5, 6, 7].forEach((l) => $("f-l" + l).addEventListener("change", () => {
+    if (mode === "cards") buildDeck(); else if ((mode === "practice" || mode === "review") && !checked) next();
+  }));
+  $("f-fc-show").addEventListener("click", cardShow);
+  $("f-fc-know").addEventListener("click", cardKnow);
+  $("f-fc-again").addEventListener("click", cardAgain);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !document.body.classList.contains("tab-fiz") || !current) return;
+    if (e.target && (e.target.tagName === "BUTTON" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+    e.preventDefault();
+    if (!checked) submit(); else next();
+  });
+  document.addEventListener("tabchange", (e) => { if (e.detail === "fiz" && mode === "practice" && !current) next(); });
+
+  window.FizSetTopic = (l) => {
+    [1, 2, 3, 4, 5, 6, 7].forEach((x) => ($("f-l" + x).checked = x === l));
+    setMode("practice");
+    window.scrollTo({ top: $("f-quiz").offsetTop - 10, behavior: "smooth" });
+  };
+  window.FizAllTopics = () => { [1, 2, 3, 4, 5, 6, 7].forEach((x) => ($("f-l" + x).checked = x !== 6)); };
+  fillCheat();
+  renderStats();
+  if (document.body.classList.contains("tab-fiz")) next();
+})();
+</script>
+<script id="fiz-audio">
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const D = window.FizData;
+  const LETTERS = "ABCDEFGH";
+
+  /* lekcje */
+  D.LEARN.forEach((x) => {
+    $("f-lt" + x.l).textContent = x.title;
+    $("f-lp" + x.l).textContent = x.pages;
+    $("f-lb" + x.l).innerHTML = x.html;
+  });
+  document.querySelectorAll(".f-go").forEach((b) => b.addEventListener("click", () => window.FizSetTopic(Number(b.dataset.l))));
+
+  /* lektor */
+  const synth = window.speechSynthesis;
+  const canSpeak = !!synth && typeof window.SpeechSynthesisUtterance !== "undefined";
+  let voice = null;
+  function pickVoice() {
+    if (!canSpeak) return;
+    const vs = synth.getVoices();
+    voice = vs.find((v) => /^pl/i.test(v.lang) && /google|zosia|paulina|ewa|natural/i.test(v.name)) || vs.find((v) => /^pl/i.test(v.lang)) || null;
+  }
+  if (canSpeak) { pickVoice(); if ("onvoiceschanged" in synth) synth.addEventListener ? synth.addEventListener("voiceschanged", pickVoice) : (synth.onvoiceschanged = pickVoice); }
+  let rate = 0.95, runId = 0;
+  try { rate = Number(localStorage.getItem("lucja-wig-rate")) || 0.95; } catch (e) {}
+
+  /* zamiana zapisu na mowę */
+  function spoken(t) {
+    return String(t)
+      .replace(/(\d)\u00A0(\d)/g, "$1$2").replace(/(\d) (\d{3})/g, "$1$2")
+      .replace(/(^|[^\d,])1\s?(µm|mm|cm|dm|km|kN|N|kg|ms|min|h|s|m|g|t)\b/g, (m0, pre, u) => pre + "1 " + ({ "µm": "mikrometr", mm: "milimetr", cm: "centymetr", dm: "decymetr", km: "kilometr", kN: "kiloniuton", N: "niuton", kg: "kilogram", ms: "milisekunda", min: "minuta", h: "godzina", s: "sekunda", m: "metr", g: "gram", t: "tona" })[u])
+      .replace(/±/g, " plus minus ").replace(/≈/g, " w przybliżeniu ").replace(/·/g, " razy ").replace(/ : /g, " podzielić przez ").replace(/ − /g, " minus ").replace(/ \+ /g, " plus ").replace(/ = /g, " równa się ")
+      .replace(/(\d)\s?µm\b/g, "$1 mikrometrów").replace(/(\d)\s?mm\b/g, "$1 milimetrów").replace(/(\d)\s?cm³/g, "$1 centymetrów sześciennych").replace(/(\d)\s?cm\b/g, "$1 centymetrów").replace(/(\d)\s?dm\b/g, "$1 decymetrów")
+      .replace(/(\d)\s?km\b/g, "$1 kilometrów").replace(/(\d)\s?kN\b/g, "$1 kiloniutonów").replace(/(\d)\s?N\b/g, "$1 niutonów").replace(/(\d)\s?kg\b/g, "$1 kilogramów").replace(/(\d)\s?ms\b/g, "$1 milisekund")
+      .replace(/(\d)\s?min\b/g, "$1 minut").replace(/(\d)\s?h\b/g, "$1 godzin").replace(/(\d)\s?s\b/g, "$1 sekund").replace(/(\d)\s?m\b/g, "$1 metrów").replace(/(\d)\s?g\b/g, "$1 gramów").replace(/(\d)\s?t\b/g, "$1 ton")
+      .replace(/\bs\. (\d)/g, "strona $1").replace(/\(\*\)/g, "").replace(/\s+/g, " ").trim();
+  }
+  function clearMarks() { document.querySelectorAll("#tab-fiz .speaking").forEach((e) => e.classList.remove("speaking")); }
+  function stop() { runId++; if (canSpeak) synth.cancel(); clearMarks(); }
+  function speak(parts) {
+    if (!canSpeak) return;
+    stop();
+    const my = runId;
+    let i = 0;
+    const step = () => {
+      clearMarks();
+      if (my !== runId || i >= parts.length) return;
+      const p = parts[i++];
+      if (p.el) { p.el.classList.add("speaking"); p.el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      const u = new SpeechSynthesisUtterance(spoken(p.text));
+      u.lang = "pl-PL"; if (voice) u.voice = voice; u.rate = rate;
+      let done = false;
+      const nx = () => { if (done) return; done = true; setTimeout(step, p.pause == null ? 300 : p.pause); };
+      u.onend = nx; u.onerror = nx;
+      synth.speak(u);
+    };
+    step();
+  }
+  const say = (t) => speak([{ text: t }]);
+  const lessonPart = (x) => ({ text: "Temat " + x.l + ". " + x.title + ". " + x.say, el: document.querySelector('.f-learn[data-l="' + x.l + '"]'), pause: 700 });
+
+  document.querySelectorAll(".f-say-lesson").forEach((b) => b.addEventListener("click", () => speak([lessonPart(D.LEARN.find((x) => x.l === Number(b.dataset.l)))])));
+  $("f-say-all").addEventListener("click", () => speak(D.LEARN.filter((x) => x.l !== 6).map(lessonPart)));
+  $("f-say-stop2").addEventListener("click", stop);
+
+  function questionParts(q) {
+    const parts = [{ text: q.q }];
+    if (q.t === "single" || q.t === "multi") {
+      if (q.t === "multi") parts.push({ text: "Zaznacz wszystkie poprawne odpowiedzi." });
+      q.opts.forEach((o, i) => parts.push({ text: LETTERS[i] + ". " + o.text }));
+    } else if (q.t === "tf") parts.push({ text: "Prawda czy fałsz?" });
+    else if (q.t === "num") parts.push({ text: "Wpisz wynik w " + q.unit + "." });
+    return parts;
+  }
+  const auto = () => $("f-auto").checked;
+  document.addEventListener("fiz:render", (ev) => { stop(); if (auto()) setTimeout(() => speak(questionParts(ev.detail)), 200); });
+  document.addEventListener("fiz:answered", () => { if (auto()) setTimeout(() => say($("f-feedback").innerText), 150); });
+  document.addEventListener("fiz:card", (ev) => {
+    if (!auto()) return;
+    const c = ev.detail; const d = document.createElement("div"); d.innerHTML = c.card.back;
+    say(c.side === "front" ? c.card.front : c.card.front + ". " + d.textContent);
+  });
+  $("f-say-q").addEventListener("click", () => { if (window.FizCurrent) speak(questionParts(window.FizCurrent)); });
+  $("f-say-fb").addEventListener("click", () => { const t = $("f-feedback").innerText.trim(); if (t) say(t); });
+  $("f-say-stop").addEventListener("click", stop);
+  $("f-fc-say").addEventListener("click", () => { const back = $("f-fc-back"); say(back.hidden ? $("f-fc-front").textContent : $("f-fc-front").textContent + ". " + back.textContent); });
+
+  const rs = $("f-rate");
+  rs.value = String(rate);
+  rs.addEventListener("change", () => { rate = Number(rs.value); try { localStorage.setItem("lucja-wig-rate", String(rate)); } catch (e) {} });
+  try { $("f-auto").checked = localStorage.getItem("lucja-fiz-auto") === "1"; } catch (e) {}
+  $("f-auto").addEventListener("change", () => { try { localStorage.setItem("lucja-fiz-auto", $("f-auto").checked ? "1" : "0"); } catch (e) {} });
+  if (!canSpeak) {
+    document.querySelectorAll(".f-speak").forEach((b) => (b.hidden = true));
+    $("f-audio-note").textContent = "Ta przeglądarka nie ma lektora. Odsłuchiwanie działa w Chrome, Safari i Edge.";
+    $("f-audio-note").hidden = false;
+  }
+  document.addEventListener("tabchange", (e) => { if (e.detail !== "fiz") stop(); });
+  window.FizSpoken = spoken;
 })();
 </script>
 <script id="bio-ui">
