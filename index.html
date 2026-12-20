@@ -4158,7 +4158,7 @@ body.fexam .f-lock { pointer-events: none; opacity: 0.45; }
     b.toggle("tab-wig", t === "wig");
     b.toggle("tab-fiz", t === "fiz");
     try { localStorage.setItem(TAB_KEY, t); } catch (e) {}
-    if (push) history.replaceState(null, "", TAB_HASH[t]);
+    if (push) { try { history.replaceState(null, "", TAB_HASH[t]); } catch (e) {} }
     if (t === "roots" && mode === "practice" && !current) newQuestion();
     document.dispatchEvent(new CustomEvent("tabchange", { detail: t }));
     if (push) window.scrollTo({ top: 0 });
